@@ -9,10 +9,6 @@
     {
       "src": "frontend/**/*",
       "use": "@vercel/static"
-    },
-    {
-      "src": "index.html",
-      "use": "@vercel/static"
     }
   ],
   "routes": [
@@ -21,12 +17,8 @@
       "dest": "/api/index.py"
     },
     {
-      "src": "/frontend/(.*\\.(html|css|js|svg|png|jpg|jpeg|ico|json|woff|woff2|ttf|eot))",
-      "dest": "/frontend/$1"
-    },
-    {
       "src": "/",
-      "dest": "/index.html"
+      "dest": "/frontend/index.html"
     },
     {
       "src": "/(.*)",
