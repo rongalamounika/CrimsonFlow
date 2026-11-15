@@ -19,46 +19,47 @@ def is_mysql_available(host, port, timeout=0.8):
     except Exception:
         return False
 
+def _build_db_uri():
+    """
+    Determine the database URI at call time (not at class-definition time),
+    so environment variables set by api/index.py before import are respected.
+    """
+    db_host = os.getenv('DB_HOST', 'localhost')
+    db_port = os.getenv('DB_PORT', '3306')
+    db_name = os.getenv('DB_NAME', 'blood_donor_db')
+    db_user = os.getenv('DB_USER', 'root')
+    db_password = os.getenv('DB_PASSWORD', '')
+    encoded_pw = urllib.parse.quote_plus(db_password)
+
+    # On Vercel, only /tmp is writable; use it for the SQLite file
+    sqlite_base = '/tmp' if os.getenv('VERCEL') else basedir
+    sqlite_uri = f"sqlite:///{os.path.join(sqlite_base, 'blood_donor.sqlite3')}"
+    mysql_uri  = f"mysql+pymysql://{db_user}:{encoded_pw}@{db_host}:{db_port}/{db_name}?charset=utf8mb4"
+
+    use_sqlite = os.getenv('USE_SQLITE', 'false').lower() in ('1', 'true', 'yes')
+
+    if use_sqlite:
+        return sqlite_uri, 'SQLite'
+    if is_mysql_available(db_host, db_port):
+        return mysql_uri, 'MySQL'
+    return sqlite_uri, 'SQLite (Auto-Fallback: MySQL port 3306 not active)'
+
+
+_db_uri, _db_engine_type = _build_db_uri()
+
+
 class Config:
     """Base application configuration loaded from environment variables."""
-    SECRET_KEY = os.getenv('SECRET_KEY', 'default-dev-secret-key-change-in-production')
+    SECRET_KEY    = os.getenv('SECRET_KEY',     'default-dev-secret-key-change-in-production')
     JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', 'default-jwt-dev-secret-key-change-in-production')
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(days=7)
     JWT_TOKEN_LOCATION = ['headers', 'cookies']
     JWT_HEADER_NAME = 'Authorization'
     JWT_HEADER_TYPE = 'Bearer'
 
-    # Database configuration
-    DB_HOST = os.getenv('DB_HOST', 'localhost')
-    DB_PORT = os.getenv('DB_PORT', '3306')
-    DB_NAME = os.getenv('DB_NAME', 'blood_donor_db')
-    DB_USER = os.getenv('DB_USER', 'root')
-    DB_PASSWORD = os.getenv('DB_PASSWORD', '')
-
-    # Encode password to handle special characters safely
-    _encoded_password = urllib.parse.quote_plus(DB_PASSWORD)
-
-    # Primary MySQL Connection String
-    _mysql_uri = f"mysql+pymysql://{DB_USER}:{_encoded_password}@{DB_HOST}:{DB_PORT}/{DB_NAME}?charset=utf8mb4"
-
-    # SQLite fallback path for local environments when MySQL daemon is stopped
-    _sqlite_uri = f"sqlite:///{os.path.join(basedir, 'blood_donor.sqlite3')}"
-
-    # Determine database URI: check explicit env override, availability, or fallback
-    USE_SQLITE = os.getenv('USE_SQLITE', 'false').lower() in ('1', 'true', 'yes')
-
-    if USE_SQLITE:
-        SQLALCHEMY_DATABASE_URI = _sqlite_uri
-        DB_ENGINE_TYPE = 'SQLite'
-    else:
-        # Check if MySQL is currently responsive on the configured host/port
-        if is_mysql_available(DB_HOST, DB_PORT):
-            SQLALCHEMY_DATABASE_URI = _mysql_uri
-            DB_ENGINE_TYPE = 'MySQL'
-        else:
-            # Seamless fallback so app is immediately testable without crashing
-            SQLALCHEMY_DATABASE_URI = _sqlite_uri
-            DB_ENGINE_TYPE = 'SQLite (Auto-Fallback: MySQL port 3306 not active)'
+    # Database – resolved at module import time (after env vars are set)
+    SQLALCHEMY_DATABASE_URI = _db_uri
+    DB_ENGINE_TYPE           = _db_engine_type
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ENGINE_OPTIONS = {
@@ -66,7 +67,7 @@ class Config:
         'pool_pre_ping': True,
     }
 
-    # CORS configuration
+    # CORS – allow all origins in production (Vercel) and known local origins
     CORS_ORIGINS = [
         origin.strip()
         for origin in os.getenv(
@@ -78,10 +79,10 @@ class Config:
     FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://127.0.0.1:5500')
 
     # Admin seed defaults
-    ADMIN_NAME = os.getenv('ADMIN_NAME', 'CrimsonFlow Admin')
-    ADMIN_EMAIL = os.getenv('ADMIN_EMAIL', 'admin@example.com')
+    ADMIN_NAME     = os.getenv('ADMIN_NAME',     'CrimsonFlow Admin')
+    ADMIN_EMAIL    = os.getenv('ADMIN_EMAIL',    'admin@example.com')
     ADMIN_PASSWORD = os.getenv('ADMIN_PASSWORD', 'system123')
 
     # Rate Limiting
-    RATELIMIT_DEFAULT = "300 per day; 100 per hour"
+    RATELIMIT_DEFAULT     = "300 per day; 100 per hour"
     RATELIMIT_STORAGE_URI = "memory://"

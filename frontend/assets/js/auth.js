@@ -7,16 +7,24 @@ const Auth = {
   getBasePath() {
     const path = window.location.pathname;
     const isSubdir = path.includes('/donor/') || path.includes('/requester/') || path.includes('/admin/');
-    const hasFrontendPrefix = path.includes('/frontend/');
 
+    // file:// protocol (opened directly from disk)
     if (window.location.protocol === 'file:') {
       return isSubdir ? '../' : './';
     }
 
+    // On Vercel or any production host the path does NOT start with /frontend/
+    // e.g. /login.html, /donor/dashboard.html, /admin/dashboard.html
+    // On Flask dev server port 5000 OR Live Server with root=CrimsonFlow/ paths
+    // start with /frontend/
+    const hasFrontendPrefix = path.startsWith('/frontend/');
+
     if (hasFrontendPrefix) {
+      // Served from project root (Flask :5000 or Live Server root=CrimsonFlow/)
       return isSubdir ? '/frontend/' : '/frontend/';
     }
 
+    // Vercel / production OR Live Server root=frontend/ — paths are relative
     return isSubdir ? '../' : './';
   },
 
