@@ -9,30 +9,30 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/frontend/assets/css/style.css">
-  <link rel="stylesheet" href="/frontend/assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body>
 
   <!-- Navigation Bar -->
   <nav class="navbar navbar-expand-lg cf-navbar sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="/frontend/index.html">
-        <img src="/frontend/assets/images/logo.svg" alt="CrimsonFlow Logo" height="38">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/images/logo.svg" alt="CrimsonFlow Logo" height="38">
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="/frontend/index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="/frontend/about.html">About Us</a></li>
-          <li class="nav-item"><a class="nav-link active" href="/frontend/find-donors.html">Find Donors</a></li>
-          <li class="nav-item"><a class="nav-link" href="/frontend/become-donor.html">Become a Donor</a></li>
-          <li class="nav-item"><a class="nav-link" href="/frontend/contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="find-donors.html">Find Donors</a></li>
+          <li class="nav-item"><a class="nav-link" href="become-donor.html">Become a Donor</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
           <li class="nav-item ms-lg-3">
-            <a href="/frontend/login.html" class="btn btn-outline-crimson me-2">Login</a>
-            <a href="/frontend/register.html" class="btn btn-crimson">Register</a>
+            <a href="login.html" class="btn btn-outline-crimson me-2">Login</a>
+            <a href="register.html" class="btn btn-crimson">Register</a>
           </li>
         </ul>
       </div>
@@ -97,13 +97,6 @@
       <div class="row g-4" id="donors-grid">
         <!-- Loaded via JavaScript API call -->
       </div>
-
-      <!-- Pagination -->
-      <nav class="mt-5 d-flex justify-content-center d-none" id="search-pagination">
-        <ul class="pagination">
-          <!-- Rendered dynamically -->
-        </ul>
-      </nav>
     </div>
   </main>
 
@@ -112,24 +105,24 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <img src="/frontend/assets/images/logo.svg" alt="CrimsonFlow" height="40" class="mb-3 bg-white p-2 rounded">
+          <img src="assets/images/logo.svg" alt="CrimsonFlow" height="40" class="mb-3 bg-white p-2 rounded">
           <p class="text-muted small">Every Drop Counts, Every Life Matters. Real-time Blood Donor Management System.</p>
         </div>
         <div class="col-6 col-lg-2">
           <h5>Quick Links</h5>
           <ul>
-            <li><a href="/frontend/index.html">Home</a></li>
-            <li><a href="/frontend/about.html">About Us</a></li>
-            <li><a href="/frontend/find-donors.html">Find Donors</a></li>
-            <li><a href="/frontend/become-donor.html">Become a Donor</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="find-donors.html">Find Donors</a></li>
+            <li><a href="become-donor.html">Become a Donor</a></li>
           </ul>
         </div>
         <div class="col-6 col-lg-3">
           <h5>Portals</h5>
           <ul>
-            <li><a href="/frontend/login.html">Sign In</a></li>
-            <li><a href="/frontend/register.html">Register</a></li>
-            <li><a href="/frontend/admin/dashboard.html">Admin</a></li>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="admin/dashboard.html">Admin</a></li>
           </ul>
         </div>
         <div class="col-lg-3">
@@ -145,9 +138,9 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/frontend/assets/js/config.js"></script>
-  <script src="/frontend/assets/js/api.js"></script>
-  <script src="/frontend/assets/js/auth.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
 
   <script>
     let currentPage = 1;
@@ -185,7 +178,7 @@
                   <i class="bi bi-search empty-state-icon"></i>
                   <div class="empty-state-title">No matching verified donors found</div>
                   <div class="empty-state-text">Try broadening your search filters or submit an emergency request to notify all registered donors in neighboring areas.</div>
-                  <a href="/frontend/register.html?role=requester" class="btn btn-crimson btn-sm">Create Blood Request</a>
+                  <a href="register.html?role=requester" class="btn btn-crimson btn-sm">Create Blood Request</a>
                 </div>
               </div>
             `;
@@ -236,7 +229,7 @@
                   </div>
 
                   <div class="mt-auto pt-2 border-top">
-                    <a href="/frontend/login.html?redirect=create-request" class="btn btn-outline-crimson btn-sm w-100">
+                    <a href="login.html?redirect=create-request" class="btn btn-outline-crimson btn-sm w-100">
                       <i class="bi bi-heart-pulse me-1"></i> Request Blood
                     </a>
                   </div>
@@ -251,7 +244,6 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Check URL parameters for preset blood group filter
       const urlParams = new URLSearchParams(window.location.search);
       const bgParam = urlParams.get('blood_group');
       if (bgParam) {

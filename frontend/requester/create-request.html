@@ -9,24 +9,24 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/frontend/assets/css/style.css">
-  <link rel="stylesheet" href="/frontend/assets/css/dashboard.css">
-  <link rel="stylesheet" href="/frontend/assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
 <body>
 
   <div class="dashboard-wrapper">
     <aside class="dashboard-sidebar" id="dashboardSidebar">
       <div class="sidebar-header">
-        <a href="/frontend/index.html"><img src="/frontend/assets/images/logo.svg" alt="CrimsonFlow Logo" height="34"></a>
+        <a href="../index.html"><img src="../assets/images/logo.svg" alt="CrimsonFlow Logo" height="34"></a>
       </div>
       <div class="sidebar-menu">
         <div class="sidebar-section-title">Requester Portal</div>
-        <a href="/frontend/requester/dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
-        <a href="/frontend/requester/create-request.html" class="sidebar-link active"><i class="bi bi-plus-circle"></i> Create Request</a>
-        <a href="/frontend/requester/my-requests.html" class="sidebar-link"><i class="bi bi-card-checklist"></i> My Requests</a>
-        <a href="/frontend/find-donors.html" class="sidebar-link"><i class="bi bi-search"></i> Search Donors</a>
-        <a href="/frontend/requester/notifications.html" class="sidebar-link"><i class="bi bi-bell"></i> Notifications</a>
+        <a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="create-request.html" class="sidebar-link active"><i class="bi bi-plus-circle"></i> Create Request</a>
+        <a href="my-requests.html" class="sidebar-link"><i class="bi bi-card-checklist"></i> My Requests</a>
+        <a href="../find-donors.html" class="sidebar-link"><i class="bi bi-search"></i> Search Donors</a>
+        <a href="notifications.html" class="sidebar-link"><i class="bi bi-bell"></i> Notifications</a>
       </div>
       <div class="sidebar-footer">
         <button class="btn btn-outline-danger w-100 btn-sm rounded-pill" onclick="Auth.logout()"><i class="bi bi-box-arrow-right me-1"></i> Logout</button>
@@ -40,7 +40,7 @@
           <h1 class="dashboard-page-title">Submit Blood Request</h1>
         </div>
         <div class="topbar-right">
-          <a href="/frontend/requester/notifications.html" class="notification-bell-btn">
+          <a href="notifications.html" class="notification-bell-btn">
             <i class="bi bi-bell"></i>
             <span class="notification-badge d-none" id="notif-badge">0</span>
           </a>
@@ -143,7 +143,7 @@
 
                   <!-- Submit Button -->
                   <div class="col-12 mt-4 text-end">
-                    <a href="/frontend/requester/dashboard.html" class="btn btn-light me-2">Cancel</a>
+                    <a href="dashboard.html" class="btn btn-light me-2">Cancel</a>
                     <button type="submit" class="btn btn-crimson px-4 py-2" id="btn-submit-request">
                       <i class="bi bi-send-fill me-1"></i> Submit Blood Request
                     </button>
@@ -160,11 +160,11 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/frontend/assets/js/config.js"></script>
-  <script src="/frontend/assets/js/api.js"></script>
-  <script src="/frontend/assets/js/auth.js"></script>
-  <script src="/frontend/assets/js/requester.js"></script>
-  <script src="/frontend/assets/js/notifications.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/requester.js"></script>
+  <script src="../assets/js/notifications.js"></script>
 
   <script>
     function checkCompatibleDonors() {
@@ -188,11 +188,9 @@
       const user = Auth.guard(['requester']);
       if (!user) return;
 
-      // Autofill requester phone if available
       if (user.phone) {
         document.getElementById('req-contact-phone').value = user.phone;
       }
-      // Set min date to today
       const today = new Date().toISOString().split('T')[0];
       const dateInput = document.getElementById('req-required-date');
       dateInput.min = today;

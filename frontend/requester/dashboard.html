@@ -9,36 +9,35 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/frontend/assets/css/style.css">
-  <link rel="stylesheet" href="/frontend/assets/css/dashboard.css">
-  <link rel="stylesheet" href="/frontend/assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
 <body>
 
   <div class="dashboard-wrapper">
-    <!-- Sidebar -->
     <aside class="dashboard-sidebar" id="dashboardSidebar">
       <div class="sidebar-header">
-        <a href="/frontend/index.html">
-          <img src="/frontend/assets/images/logo.svg" alt="CrimsonFlow Logo" height="34">
+        <a href="../index.html">
+          <img src="../assets/images/logo.svg" alt="CrimsonFlow Logo" height="34">
         </a>
       </div>
 
       <div class="sidebar-menu">
         <div class="sidebar-section-title">Requester Portal</div>
-        <a href="/frontend/requester/dashboard.html" class="sidebar-link active">
+        <a href="dashboard.html" class="sidebar-link active">
           <i class="bi bi-speedometer2"></i> Dashboard
         </a>
-        <a href="/frontend/requester/create-request.html" class="sidebar-link">
+        <a href="create-request.html" class="sidebar-link">
           <i class="bi bi-plus-circle"></i> Create Request
         </a>
-        <a href="/frontend/requester/my-requests.html" class="sidebar-link">
+        <a href="my-requests.html" class="sidebar-link">
           <i class="bi bi-card-checklist"></i> My Requests
         </a>
-        <a href="/frontend/find-donors.html" class="sidebar-link">
+        <a href="../find-donors.html" class="sidebar-link">
           <i class="bi bi-search"></i> Search Donors
         </a>
-        <a href="/frontend/requester/notifications.html" class="sidebar-link">
+        <a href="notifications.html" class="sidebar-link">
           <i class="bi bi-bell"></i> Notifications
         </a>
       </div>
@@ -50,7 +49,6 @@
       </div>
     </aside>
 
-    <!-- Main Area -->
     <div class="dashboard-main">
       <header class="dashboard-topbar">
         <div class="topbar-left">
@@ -58,10 +56,10 @@
           <h1 class="dashboard-page-title">Requester Dashboard</h1>
         </div>
         <div class="topbar-right">
-          <a href="/frontend/requester/create-request.html" class="btn btn-crimson btn-sm d-none d-sm-inline-flex">
+          <a href="create-request.html" class="btn btn-crimson btn-sm d-none d-sm-inline-flex">
             <i class="bi bi-plus-circle"></i> New Request
           </a>
-          <a href="/frontend/requester/notifications.html" class="notification-bell-btn">
+          <a href="notifications.html" class="notification-bell-btn">
             <i class="bi bi-bell"></i>
             <span class="notification-badge d-none" id="notif-badge">0</span>
           </a>
@@ -120,7 +118,7 @@
         <div class="cf-card mb-4">
           <div class="cf-card-header">
             <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-crimson me-2"></i>My Recent Blood Requests</h5>
-            <a href="/frontend/requester/create-request.html" class="btn btn-crimson btn-sm">
+            <a href="create-request.html" class="btn btn-crimson btn-sm">
               <i class="bi bi-plus-circle"></i> Create Request
             </a>
           </div>
@@ -150,11 +148,11 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/frontend/assets/js/config.js"></script>
-  <script src="/frontend/assets/js/api.js"></script>
-  <script src="/frontend/assets/js/auth.js"></script>
-  <script src="/frontend/assets/js/requester.js"></script>
-  <script src="/frontend/assets/js/notifications.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/requester.js"></script>
+  <script src="../assets/js/notifications.js"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {

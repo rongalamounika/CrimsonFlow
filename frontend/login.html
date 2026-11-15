@@ -9,16 +9,16 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/frontend/assets/css/style.css">
-  <link rel="stylesheet" href="/frontend/assets/css/auth.css">
-  <link rel="stylesheet" href="/frontend/assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body class="auth-page">
 
   <div class="auth-card">
     <div class="auth-header">
-      <a href="/frontend/index.html">
-        <img src="/frontend/assets/images/logo.svg" alt="CrimsonFlow Logo">
+      <a href="index.html">
+        <img src="assets/images/logo.svg" alt="CrimsonFlow Logo">
       </a>
       <h2 class="auth-title">Welcome Back</h2>
       <p class="auth-subtitle">Sign in to your CrimsonFlow account</p>
@@ -48,11 +48,11 @@
 
         <div class="text-center text-muted small">
           Don't have an account yet? 
-          <a href="/frontend/register.html" class="fw-bold text-crimson">Create Account</a>
+          <a href="register.html" class="fw-bold text-crimson">Create Account</a>
         </div>
       </form>
 
-      <!-- Quick-Fill Demo Credentials Helper (For effortless academic project testing) -->
+      <!-- Quick-Fill Demo Credentials Helper -->
       <div class="demo-credentials-box">
         <div class="demo-credentials-title">
           <i class="bi bi-key-fill text-danger"></i> Quick Demo Logins (Click to Autofill)
@@ -73,20 +73,18 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/frontend/assets/js/config.js"></script>
-  <script src="/frontend/assets/js/api.js"></script>
-  <script src="/frontend/assets/js/auth.js"></script>
-  <script src="/frontend/assets/js/validation.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/validation.js"></script>
 
   <script>
-    // Autofill helper
     function fillCredentials(email, password) {
       document.getElementById('login-email').value = email;
       document.getElementById('login-password').value = password;
       window.api.showToast(`Autofilled credentials for ${email}`, 'info', 2000);
     }
 
-    // Toggle password visibility
     document.getElementById('toggle-password')?.addEventListener('click', function() {
       const passInput = document.getElementById('login-password');
       const icon = this.querySelector('i');
@@ -99,7 +97,6 @@
       }
     });
 
-    // Form submit
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('login-email').value.trim();

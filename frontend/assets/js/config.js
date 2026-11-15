@@ -3,16 +3,17 @@
  * Tagline: Every Drop Counts, Every Life Matters.
  */
 
-const CONFIG = {
-  // Centralized backend API base URL
-  API_BASE_URL: 'http://127.0.0.1:5000/api',
+const isLocalBackend = (window.location.port === '5000' || (window.location.protocol === 'http:' && window.location.host.includes(':5000')));
 
-  // Local storage tokens and keys
+const CONFIG = {
+  // Dynamically points to /api if served by Flask directly, or http://127.0.0.1:5000/api for Live Server
+  API_BASE_URL: isLocalBackend ? `${window.location.origin}/api` : 'http://127.0.0.1:5000/api',
+
+  // Local storage keys
   TOKEN_KEY: 'crimsonflow_token',
   USER_KEY: 'crimsonflow_user',
 
   // Red Blood Cell Compatibility Reference
-  // Recipient can receive from:
   COMPATIBILITY_RECEIVE: {
     'O-': ['O-'],
     'O+': ['O+', 'O-'],
@@ -24,7 +25,6 @@ const CONFIG = {
     'AB+': ['AB+', 'AB-', 'A+', 'A-', 'B+', 'B-', 'O+', 'O-']
   },
 
-  // Donor can give to:
   COMPATIBILITY_GIVE: {
     'O-': ['O-', 'O+', 'A-', 'A+', 'B-', 'B+', 'AB-', 'AB+'],
     'O+': ['O+', 'A+', 'B+', 'AB+'],

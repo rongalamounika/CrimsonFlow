@@ -12,32 +12,32 @@
   <!-- Google Fonts Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- CrimsonFlow Stylesheets -->
-  <link rel="stylesheet" href="/frontend/assets/css/style.css">
-  <link rel="stylesheet" href="/frontend/assets/css/responsive.css">
+  <!-- CrimsonFlow Stylesheets (Relative paths for universal compatibility) -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
 </head>
 <body>
 
   <!-- Navigation Bar -->
   <nav class="navbar navbar-expand-lg cf-navbar sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="/frontend/index.html">
-        <img src="/frontend/assets/images/logo.svg" alt="CrimsonFlow Logo" height="38">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/images/logo.svg" alt="CrimsonFlow Logo" height="38">
       </a>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navbarNav">
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link active" href="/frontend/index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="/frontend/about.html">About Us</a></li>
-          <li class="nav-item"><a class="nav-link" href="/frontend/find-donors.html">Find Donors</a></li>
-          <li class="nav-item"><a class="nav-link" href="/frontend/become-donor.html">Become a Donor</a></li>
-          <li class="nav-item"><a class="nav-link" href="/frontend/contact.html">Contact</a></li>
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="find-donors.html">Find Donors</a></li>
+          <li class="nav-item"><a class="nav-link" href="become-donor.html">Become a Donor</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
           
           <li class="nav-item ms-lg-3" id="nav-auth-buttons">
-            <a href="/frontend/login.html" class="btn btn-outline-crimson me-2">Login</a>
-            <a href="/frontend/register.html" class="btn btn-crimson">Register</a>
+            <a href="login.html" class="btn btn-outline-crimson me-2">Login</a>
+            <a href="register.html" class="btn btn-crimson">Register</a>
           </li>
           <!-- User Profile Dropdown when authenticated -->
           <li class="nav-item dropdown ms-lg-3 d-none" id="nav-user-menu">
@@ -72,10 +72,10 @@
             Connect with verified blood donors and help people find the blood they need during emergencies. Safe, reliable, and real-time medical matching.
           </p>
           <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-            <a href="/frontend/find-donors.html" class="btn btn-crimson btn-lg px-4">
+            <a href="find-donors.html" class="btn btn-crimson btn-lg px-4">
               <i class="bi bi-search"></i> Find Blood Donors
             </a>
-            <a href="/frontend/become-donor.html" class="btn btn-outline-crimson btn-lg px-4">
+            <a href="become-donor.html" class="btn btn-outline-crimson btn-lg px-4">
               <i class="bi bi-droplet-fill"></i> Become a Donor
             </a>
           </div>
@@ -103,7 +103,7 @@
                   <div class="progress-bar bg-danger" style="width: 92%"></div>
                 </div>
               </div>
-              <a href="/frontend/register.html?role=requester" class="btn btn-danger w-100 btn-sm rounded-pill py-2">
+              <a href="register.html?role=requester" class="btn btn-danger w-100 btn-sm rounded-pill py-2">
                 <i class="bi bi-plus-circle me-1"></i> Request Emergency Blood
               </a>
             </div>
@@ -113,13 +113,13 @@
     </div>
   </section>
 
-  <!-- Live Statistics Section (Fetched from MySQL via Backend API) -->
+  <!-- Live Statistics Section (Fetched dynamically from backend) -->
   <section class="py-5 bg-white border-top border-bottom">
     <div class="container">
       <div class="row g-4 text-center">
         <div class="col-6 col-md-3">
           <div class="p-3">
-            <div class="display-5 fw-bolder text-crimson mb-1" id="stat-donors" style="color: var(--crimson-primary);">—</div>
+            <div class="display-5 fw-bolder mb-1" id="stat-donors" style="color: var(--crimson-primary);">—</div>
             <div class="text-muted fw-semibold">Registered Donors</div>
           </div>
         </div>
@@ -216,7 +216,7 @@
             <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Verified donor database with contact privacy consent.</li>
             <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Direct hospital verification and audit logs.</li>
           </ul>
-          <a href="/frontend/about.html" class="btn btn-outline-crimson mt-2">Read More About Us</a>
+          <a href="about.html" class="btn btn-outline-crimson mt-2">Read More About Us</a>
         </div>
         <div class="col-lg-6">
           <div class="cf-card p-4">
@@ -313,10 +313,10 @@
       <h2 class="display-6 fw-bold mb-3">Ready to Make a Life-Saving Difference?</h2>
       <p class="lead mb-4 opacity-90">Every donation can save up to three lives. Register today as a donor or find help immediately.</p>
       <div class="d-flex justify-content-center gap-3 flex-wrap">
-        <a href="/frontend/register.html?role=donor" class="btn btn-light btn-lg px-4 text-crimson fw-bold">
+        <a href="register.html?role=donor" class="btn btn-light btn-lg px-4 text-crimson fw-bold">
           Register as Donor
         </a>
-        <a href="/frontend/find-donors.html" class="btn btn-outline-light btn-lg px-4 fw-bold">
+        <a href="find-donors.html" class="btn btn-outline-light btn-lg px-4 fw-bold">
           Search Donors
         </a>
       </div>
@@ -328,7 +328,7 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-lg-4">
-          <img src="/frontend/assets/images/logo.svg" alt="CrimsonFlow" height="40" class="mb-3 bg-white p-2 rounded">
+          <img src="assets/images/logo.svg" alt="CrimsonFlow" height="40" class="mb-3 bg-white p-2 rounded">
           <p class="text-muted small">
             CrimsonFlow is a modern Blood Donor Management System designed to bridge the gap between voluntary donors and patients in emergency need.
           </p>
@@ -339,21 +339,21 @@
         <div class="col-6 col-lg-2">
           <h5>Quick Links</h5>
           <ul>
-            <li><a href="/frontend/index.html">Home</a></li>
-            <li><a href="/frontend/about.html">About Us</a></li>
-            <li><a href="/frontend/find-donors.html">Find Donors</a></li>
-            <li><a href="/frontend/become-donor.html">Become a Donor</a></li>
-            <li><a href="/frontend/contact.html">Contact Us</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="find-donors.html">Find Donors</a></li>
+            <li><a href="become-donor.html">Become a Donor</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
         <div class="col-6 col-lg-3">
           <h5>User Portals</h5>
           <ul>
-            <li><a href="/frontend/donor/dashboard.html">Donor Dashboard</a></li>
-            <li><a href="/frontend/requester/dashboard.html">Requester Dashboard</a></li>
-            <li><a href="/frontend/admin/dashboard.html">Admin Portal</a></li>
-            <li><a href="/frontend/login.html">Sign In</a></li>
-            <li><a href="/frontend/register.html">Create Account</a></li>
+            <li><a href="donor/dashboard.html">Donor Dashboard</a></li>
+            <li><a href="requester/dashboard.html">Requester Dashboard</a></li>
+            <li><a href="admin/dashboard.html">Admin Portal</a></li>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Create Account</a></li>
           </ul>
         </div>
         <div class="col-lg-3">
@@ -372,9 +372,9 @@
 
   <!-- Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/frontend/assets/js/config.js"></script>
-  <script src="/frontend/assets/js/api.js"></script>
-  <script src="/frontend/assets/js/auth.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
 
   <script>
     // Fetch live statistics and blood groups from backend
@@ -392,9 +392,9 @@
 
           const dashLink = document.getElementById('nav-dashboard-link');
           if (dashLink) {
-            if (user.role === 'admin') dashLink.href = '/frontend/admin/dashboard.html';
-            else if (user.role === 'donor') dashLink.href = '/frontend/donor/dashboard.html';
-            else if (user.role === 'requester') dashLink.href = '/frontend/requester/dashboard.html';
+            if (user.role === 'admin') dashLink.href = 'admin/dashboard.html';
+            else if (user.role === 'donor') dashLink.href = 'donor/dashboard.html';
+            else if (user.role === 'requester') dashLink.href = 'requester/dashboard.html';
           }
         }
       }
@@ -405,7 +405,7 @@
       if (bgGrid) {
         bgGrid.innerHTML = bgs.map(bg => `
           <div class="col">
-            <a href="/frontend/find-donors.html?blood_group=${encodeURIComponent(bg)}" class="text-decoration-none">
+            <a href="find-donors.html?blood_group=${encodeURIComponent(bg)}" class="text-decoration-none">
               <div class="blood-group-card text-center">
                 <div class="bg-symbol">${bg}</div>
                 <div class="small text-muted fw-semibold" id="bg-count-${bg.replace('+', 'pos').replace('-', 'neg')}">Explore</div>
@@ -420,10 +420,10 @@
         const res = await window.api.get('/dashboard/landing-stats', false);
         if (res.success && res.data) {
           const s = res.data.stats;
-          document.getElementById('stat-donors').textContent = s.registered_donors || 0;
-          document.getElementById('stat-requests').textContent = s.total_requests || 0;
-          document.getElementById('stat-donations').textContent = s.successful_donations || 0;
-          document.getElementById('stat-units').textContent = s.units_saved || 0;
+          document.getElementById('stat-donors').textContent = s.registered_donors ?? 0;
+          document.getElementById('stat-requests').textContent = s.total_requests ?? 0;
+          document.getElementById('stat-donations').textContent = s.successful_donations ?? 0;
+          document.getElementById('stat-units').textContent = s.units_saved ?? 0;
 
           // Populate counts in blood group cards
           const counts = res.data.blood_group_counts || {};
@@ -433,7 +433,7 @@
           }
         }
       } catch (err) {
-        console.warn('Backend stats currently unavailable, running in local preview mode');
+        console.warn('Backend stats currently unavailable, showing default preview metrics');
         document.getElementById('stat-donors').textContent = '10+';
         document.getElementById('stat-requests').textContent = '6+';
         document.getElementById('stat-donations').textContent = '2+';

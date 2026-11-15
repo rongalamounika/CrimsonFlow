@@ -3,16 +3,36 @@
  */
 
 const Auth = {
+  // Returns base path relative to current HTML page location
+  getBasePath() {
+    const path = window.location.pathname;
+    const isSubdir = path.includes('/donor/') || path.includes('/requester/') || path.includes('/admin/');
+    const hasFrontendPrefix = path.includes('/frontend/');
+
+    if (window.location.protocol === 'file:') {
+      return isSubdir ? '../' : './';
+    }
+
+    if (hasFrontendPrefix) {
+      return isSubdir ? '/frontend/' : '/frontend/';
+    }
+
+    return isSubdir ? '../' : './';
+  },
+
   // Redirect to corresponding dashboard based on user role
   redirectByRole(role) {
+    const base = this.getBasePath();
+    const cleanBase = base.endsWith('/') ? base : base + '/';
+
     if (role === 'admin') {
-      window.location.href = '/frontend/admin/dashboard.html';
+      window.location.href = `${cleanBase}admin/dashboard.html`;
     } else if (role === 'donor') {
-      window.location.href = '/frontend/donor/dashboard.html';
+      window.location.href = `${cleanBase}donor/dashboard.html`;
     } else if (role === 'requester') {
-      window.location.href = '/frontend/requester/dashboard.html';
+      window.location.href = `${cleanBase}requester/dashboard.html`;
     } else {
-      window.location.href = '/frontend/index.html';
+      window.location.href = `${cleanBase}index.html`;
     }
   },
 
@@ -20,10 +40,12 @@ const Auth = {
   guard(allowedRoles = []) {
     const user = window.api.getCurrentUser();
     const token = window.api.getToken();
+    const base = this.getBasePath();
+    const cleanBase = base.endsWith('/') ? base : base + '/';
 
     if (!token || !user) {
       window.api.clearSession();
-      window.location.href = '/frontend/login.html';
+      window.location.href = `${cleanBase}login.html`;
       return null;
     }
 
@@ -101,8 +123,10 @@ const Auth = {
     }
     window.api.clearSession();
     window.api.showToast('Logged out successfully.', 'info');
+    const base = this.getBasePath();
+    const cleanBase = base.endsWith('/') ? base : base + '/';
     setTimeout(() => {
-      window.location.href = '/frontend/login.html';
+      window.location.href = `${cleanBase}login.html`;
     }, 500);
   }
 };

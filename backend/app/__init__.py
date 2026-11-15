@@ -1,4 +1,5 @@
-from flask import Flask, jsonify
+import os
+from flask import Flask, jsonify, send_from_directory
 from config import Config
 from app.extensions import db, bcrypt, cors, migrate, jwt, limiter
 
@@ -14,10 +15,10 @@ def create_app(config_class=Config):
     jwt.init_app(app)
     limiter.init_app(app)
 
-    # Initialize CORS with allowed origins
+    # Initialize CORS: Allow all local development origins (Live Server on any port, localhost, 127.0.0.1)
     cors.init_app(
         app,
-        resources={r"/api/*": {"origins": app.config.get('CORS_ORIGINS', '*')}},
+        resources={r"/api/*": {"origins": "*"}},
         supports_credentials=True,
         methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization", "X-Requested-With"]
@@ -48,7 +49,7 @@ def create_app(config_class=Config):
             'message': 'Your session has expired. Please log in again.'
         }), 401
 
-    # Register blueprints
+    # Register API blueprints
     from app.routes.auth_routes import auth_bp
     from app.routes.donor_routes import donor_bp
     from app.routes.request_routes import request_bp
@@ -75,15 +76,36 @@ def create_app(config_class=Config):
             'version': '1.0.0'
         }), 200
 
-    # Global HTTP error handlers
-    @app.errorhandler(404)
-    def not_found_error(error):
-        return jsonify({
-            'success': False,
-            'status_code': 404,
-            'message': 'Requested API endpoint not found.'
-        }), 404
+    # Path to frontend directory for direct server serving
+    frontend_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'frontend'))
 
+    # Static frontend files route: allows accessing the full application at http://127.0.0.1:5000 directly
+    @app.route('/', defaults={'path': ''})
+    @app.route('/<path:path>')
+    def serve_frontend(path):
+        # Don't intercept API routes
+        if path.startswith('api/') or path == 'api':
+            return jsonify({'success': False, 'message': 'API endpoint not found'}), 404
+
+        clean_path = path
+        if clean_path.startswith('frontend/'):
+            clean_path = clean_path[len('frontend/'):]
+
+        if not clean_path or clean_path == '/':
+            return send_from_directory(frontend_dir, 'index.html')
+
+        file_path = os.path.join(frontend_dir, clean_path)
+        if os.path.isfile(file_path):
+            return send_from_directory(frontend_dir, clean_path)
+
+        if os.path.isdir(file_path):
+            index_file = os.path.join(file_path, 'index.html')
+            if os.path.isfile(index_file):
+                return send_from_directory(file_path, 'index.html')
+
+        return send_from_directory(frontend_dir, 'index.html')
+
+    # Global HTTP error handlers
     @app.errorhandler(405)
     def method_not_allowed(error):
         return jsonify({

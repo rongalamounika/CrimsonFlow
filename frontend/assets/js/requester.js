@@ -39,7 +39,7 @@ const RequesterApp = {
               <i class="bi bi-file-earmark-medical empty-state-icon text-muted"></i>
               <div class="empty-state-title">No blood requests created yet</div>
               <div class="empty-state-text">Submit an emergency request to match with verified blood donors instantly.</div>
-              <a href="/frontend/requester/create-request.html" class="btn btn-crimson btn-sm">
+              <a href="create-request.html" class="btn btn-crimson btn-sm">
                 <i class="bi bi-plus-circle"></i> Create Request
               </a>
             </div>
@@ -65,7 +65,7 @@ const RequesterApp = {
           <td><span class="badge-status ${emClass}">${req.emergency_level}</span></td>
           <td><span class="badge-status ${stClass}">${req.status}</span></td>
           <td class="text-end">
-            <a href="/frontend/requester/track-request.html?id=${req.id}" class="btn btn-sm btn-outline-crimson rounded-pill px-3">
+            <a href="track-request.html?id=${req.id}" class="btn btn-sm btn-outline-crimson rounded-pill px-3">
               <i class="bi bi-eye"></i> Track (${req.responses_count || 0})
             </a>
           </td>
@@ -81,7 +81,7 @@ const RequesterApp = {
       if (res.success && res.data) {
         window.api.showToast(res.message || 'Blood request submitted successfully!', 'success');
         setTimeout(() => {
-          window.location.href = `/frontend/requester/track-request.html?id=${res.data.id}`;
+          window.location.href = `track-request.html?id=${res.data.id}`;
         }, 1200);
       }
     } catch (err) {
@@ -124,7 +124,7 @@ const RequesterApp = {
               <td><span class="badge-status ${emClass}">${req.emergency_level}</span></td>
               <td><span class="badge-status ${stClass}">${req.status}</span></td>
               <td class="text-end">
-                <a href="/frontend/requester/track-request.html?id=${req.id}" class="btn btn-sm btn-outline-primary me-1">
+                <a href="track-request.html?id=${req.id}" class="btn btn-sm btn-outline-primary me-1">
                   <i class="bi bi-activity"></i> Track
                 </a>
                 ${['Pending', 'In Progress'].includes(req.status) ? `

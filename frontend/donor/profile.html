@@ -9,9 +9,9 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/frontend/assets/css/style.css">
-  <link rel="stylesheet" href="/frontend/assets/css/dashboard.css">
-  <link rel="stylesheet" href="/frontend/assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
 <body>
 
@@ -19,26 +19,26 @@
     <!-- Sidebar -->
     <aside class="dashboard-sidebar" id="dashboardSidebar">
       <div class="sidebar-header">
-        <a href="/frontend/index.html">
-          <img src="/frontend/assets/images/logo.svg" alt="CrimsonFlow Logo" height="34">
+        <a href="../index.html">
+          <img src="../assets/images/logo.svg" alt="CrimsonFlow Logo" height="34">
         </a>
       </div>
 
       <div class="sidebar-menu">
         <div class="sidebar-section-title">Donor Portal</div>
-        <a href="/frontend/donor/dashboard.html" class="sidebar-link">
+        <a href="dashboard.html" class="sidebar-link">
           <i class="bi bi-speedometer2"></i> Dashboard
         </a>
-        <a href="/frontend/donor/requests.html" class="sidebar-link">
+        <a href="requests.html" class="sidebar-link">
           <i class="bi bi-droplet-half"></i> Matching Requests
         </a>
-        <a href="/frontend/donor/history.html" class="sidebar-link">
+        <a href="history.html" class="sidebar-link">
           <i class="bi bi-clock-history"></i> Donation History
         </a>
-        <a href="/frontend/donor/profile.html" class="sidebar-link active">
+        <a href="profile.html" class="sidebar-link active">
           <i class="bi bi-person-circle"></i> My Profile
         </a>
-        <a href="/frontend/donor/notifications.html" class="sidebar-link">
+        <a href="notifications.html" class="sidebar-link">
           <i class="bi bi-bell"></i> Notifications
         </a>
       </div>
@@ -57,7 +57,7 @@
           <h1 class="dashboard-page-title">Profile Management</h1>
         </div>
         <div class="topbar-right">
-          <a href="/frontend/donor/notifications.html" class="notification-bell-btn">
+          <a href="notifications.html" class="notification-bell-btn">
             <i class="bi bi-bell"></i>
             <span class="notification-badge d-none" id="notif-badge">0</span>
           </a>
@@ -180,18 +180,17 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="/frontend/assets/js/config.js"></script>
-  <script src="/frontend/assets/js/api.js"></script>
-  <script src="/frontend/assets/js/auth.js"></script>
-  <script src="/frontend/assets/js/donor.js"></script>
-  <script src="/frontend/assets/js/notifications.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/donor.js"></script>
+  <script src="../assets/js/notifications.js"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       Auth.guard(['donor']);
       DonorApp.loadProfile();
 
-      // Profile submit
       document.getElementById('donor-profile-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('btn-save-profile');
@@ -214,7 +213,6 @@
         btn.innerHTML = '<i class="bi bi-save me-1"></i> Save Changes';
       });
 
-      // Password submit
       document.getElementById('change-password-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const cur = document.getElementById('current-password').value;
@@ -233,7 +231,6 @@
         if (ok) document.getElementById('change-password-form').reset();
       });
 
-      // Mobile toggle
       const toggle = document.getElementById('sidebarToggle');
       const sidebar = document.getElementById('dashboardSidebar');
       const backdrop = document.getElementById('sidebarBackdrop');

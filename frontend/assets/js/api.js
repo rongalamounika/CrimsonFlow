@@ -80,13 +80,14 @@ class ApiClient {
       // Handle session expiry or unauthenticated
       if (response.status === 401 && requiresAuth) {
         this.clearSession();
-        // Redirect to login if on dashboard page
-        if (window.location.pathname.includes('/donor/') ||
-            window.location.pathname.includes('/requester/') ||
-            window.location.pathname.includes('/admin/')) {
+        // Redirect to login if on protected dashboard page
+        const path = window.location.pathname;
+        if (path.includes('/donor/') || path.includes('/requester/') || path.includes('/admin/')) {
           this.showToast('Your session has expired. Redirecting to login...', 'warning');
           setTimeout(() => {
-            window.location.href = '/frontend/login.html';
+            const base = window.Auth ? window.Auth.getBasePath() : '../';
+            const cleanBase = base.endsWith('/') ? base : base + '/';
+            window.location.href = `${cleanBase}login.html`;
           }, 1200);
         }
         throw new Error(data.message || 'Unauthorized access. Please login.');
