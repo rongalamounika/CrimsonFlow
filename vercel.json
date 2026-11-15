@@ -2,31 +2,38 @@
   "version": 2,
   "builds": [
     {
-      "src": "api/index.py",
-      "use": "@vercel/python",
-      "config": { "maxLambdaSize": "50mb" }
-    },
-    {
-      "src": "frontend/**/*",
+      "src": "frontend/**",
       "use": "@vercel/static"
     }
   ],
   "routes": [
     {
-      "src": "/api/(.*)",
-      "dest": "/api/index.py"
+      "src": "/assets/(.*)",
+      "dest": "/frontend/assets/$1"
+    },
+    {
+      "src": "/donor/(.*)",
+      "dest": "/frontend/donor/$1"
+    },
+    {
+      "src": "/requester/(.*)",
+      "dest": "/frontend/requester/$1"
+    },
+    {
+      "src": "/admin/(.*)",
+      "dest": "/frontend/admin/$1"
     },
     {
       "src": "/",
       "dest": "/frontend/index.html"
     },
     {
+      "src": "/(.*\\.html)",
+      "dest": "/frontend/$1"
+    },
+    {
       "src": "/(.*)",
       "dest": "/frontend/$1"
     }
-  ],
-  "env": {
-    "USE_SQLITE": "true",
-    "VERCEL": "1"
-  }
+  ]
 }
