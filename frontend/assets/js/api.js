@@ -3,8 +3,8 @@
  */
 
 class ApiClient {
-  constructor() {
-    this.baseUrl = window.CONFIG?.API_BASE_URL || 'http://127.0.0.1:5000/api';
+  getBaseUrl() {
+    return window.CONFIG?.API_BASE_URL || `${window.location.origin}/api`;
   }
 
   getToken() {
@@ -49,7 +49,9 @@ class ApiClient {
       headers = {}
     } = options;
 
-    const url = `${this.baseUrl}${endpoint.startsWith('/') ? endpoint : '/' + endpoint}`;
+    const base = this.getBaseUrl();
+    const cleanBase = base.endsWith('/') ? base.slice(0, -1) : base;
+    const url = `${cleanBase}${endpoint.startsWith('/') ? endpoint : '/' + endpoint}`;
 
     const requestHeaders = {
       'Content-Type': 'application/json',

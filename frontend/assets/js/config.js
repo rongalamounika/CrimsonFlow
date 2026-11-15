@@ -4,19 +4,19 @@
  */
 
 // Determine the correct API base URL for all environments:
-//   1. Flask dev server (port 5000)   → /api  (same-origin)
-//   2. Vercel static deployment       → http://127.0.0.1:5000/api  (run Flask locally)
+//   1. Flask dev server (port 5000)   → /api (same-origin)
+//   2. Vercel / Production deployment → /api (same-origin, routed to Vercel serverless function)
 //   3. VS Code Live Server            → http://127.0.0.1:5000/api
 function getApiBaseUrl() {
-  const { protocol, hostname, port, host } = window.location;
+  const { hostname, port, origin } = window.location;
 
-  // Flask dev server on port 5000 → same-origin /api
-  if (port === '5000') {
-    return `${protocol}//${host}/api`;
+  // Local Live Server (port 5500, 3000, etc.) connecting to Flask on port 5000
+  if ((hostname === 'localhost' || hostname === '127.0.0.1') && port && port !== '5000') {
+    return 'http://127.0.0.1:5000/api';
   }
 
-  // Everything else (Vercel, Live Server) → point to local Flask backend
-  return 'http://127.0.0.1:5000/api';
+  // Same-origin API on Flask :5000, Vercel, or any custom domain
+  return `${origin}/api`;
 }
 
 const CONFIG = {

@@ -31,8 +31,9 @@ def _build_db_uri():
     db_password = os.getenv('DB_PASSWORD', '')
     encoded_pw = urllib.parse.quote_plus(db_password)
 
-    # On Vercel, only /tmp is writable; use it for the SQLite file
-    sqlite_base = '/tmp' if os.getenv('VERCEL') else basedir
+    # On Vercel / serverless, only /tmp is writable for SQLite
+    is_serverless = bool(os.getenv('VERCEL') or os.getenv('AWS_LAMBDA_FUNCTION_NAME') or not os.access(basedir, os.W_OK))
+    sqlite_base = '/tmp' if is_serverless else basedir
     sqlite_uri = f"sqlite:///{os.path.join(sqlite_base, 'blood_donor.sqlite3')}"
     mysql_uri  = f"mysql+pymysql://{db_user}:{encoded_pw}@{db_host}:{db_port}/{db_name}?charset=utf8mb4"
 

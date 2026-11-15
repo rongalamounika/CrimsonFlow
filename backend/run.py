@@ -35,4 +35,4 @@ if __name__ == '__main__':
     print(f"   Health check at:         http://127.0.0.1:{port}/api/health")
     print(f"   Press CTRL+C to stop the server.")
     print(f"========================================================\n")
-    app.run(host='127.0.0.1', port=port, debug=True)
+    app.run(host='0.0.0.0', port=port, debug=True)
