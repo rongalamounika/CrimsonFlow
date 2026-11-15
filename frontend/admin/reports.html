@@ -7,6 +7,7 @@
   
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -41,7 +42,10 @@
           <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="bi bi-list"></i></button>
           <h1 class="dashboard-page-title">Analytics & System Reports</h1>
         </div>
-        <div class="topbar-right">
+        <div class="topbar-right d-flex gap-2">
+          <button class="btn btn-outline-success btn-sm" onclick="exportReportsCSV()">
+            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+          </button>
           <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">
             <i class="bi bi-printer me-1"></i> Print Report
           </button>
@@ -49,6 +53,33 @@
       </header>
 
       <main class="dashboard-content">
+        <!-- Date Filters Bar -->
+        <div class="cf-card p-3 mb-4">
+          <form id="report-filter-form" class="row g-2 align-items-center" onsubmit="event.preventDefault(); loadReports();">
+            <div class="col-md-3">
+              <label class="form-label small text-secondary mb-1">From Date</label>
+              <input type="date" class="form-control form-control-sm" id="report-date-from">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small text-secondary mb-1">To Date</label>
+              <input type="date" class="form-control form-control-sm" id="report-date-to">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small text-secondary mb-1">Report Focus</label>
+              <select class="form-select form-select-sm" id="report-focus">
+                <option value="all">Comprehensive System Report</option>
+                <option value="donors">Donor Registrations & Verification</option>
+                <option value="requests">Blood Requests & Emergencies</option>
+                <option value="donations">Hospital Transfusion Records</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end mt-auto pt-2">
+              <button type="submit" class="btn btn-crimson btn-sm w-100">
+                <i class="bi bi-funnel me-1"></i> Filter
+              </button>
+            </div>
+          </form>
+        </div>
         <!-- Summary Cards -->
         <div class="row g-3 mb-4">
           <div class="col-md-4">
@@ -127,10 +158,53 @@
   <script src="/assets/js/auth.js"></script>
 
   <script>
+    let reportsDataCache = null;
+
+    function exportReportsCSV() {
+      if (!reportsDataCache) {
+        window.api.showToast('Report data not loaded yet.', 'warning');
+        return;
+      }
+      const s = reportsDataCache.summary || {};
+      const hospitals = reportsDataCache.top_hospitals || [];
+      const cities = reportsDataCache.top_cities || [];
+
+      let csv = 'CRIMSONFLOW SYSTEM ANALYTICS & AUDIT REPORT\n';
+      csv += `Generated Date,${new Date().toISOString()}\n\n`;
+      csv += 'METRIC SUMMARY,VALUE\n';
+      csv += `Total Users,${s.total_users || 0}\n`;
+      csv += `Total Registered Donors,${s.total_donors || 0}\n`;
+      csv += `Verified Donors,${s.verified_donors || 0}\n`;
+      csv += `Pending Verifications,${s.pending_verifications || 0}\n`;
+      csv += `Total Blood Requests,${s.total_requests || 0}\n`;
+      csv += `Completed Blood Requests,${s.completed_requests || 0}\n`;
+      csv += `Total Units Donated,${s.total_units_donated || 0}\n\n`;
+
+      csv += 'TOP HOSPITALS,REQUESTS RAISED\n';
+      hospitals.forEach(h => {
+        csv += `"${h.name.replace(/"/g, '""')}",${h.requests}\n`;
+      });
+      csv += '\nTOP DONOR CITIES,DONORS REGISTERED\n';
+      cities.forEach(c => {
+        csv += `"${c.city.replace(/"/g, '""')}",${c.donors}\n`;
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', `crimsonflow_report_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.api.showToast('CSV report downloaded successfully.', 'success');
+    }
+
     async function loadReports() {
       try {
         const res = await window.api.get('/admin/reports');
         if (res.success && res.data) {
+          reportsDataCache = res.data;
           const s = res.data.summary;
           const fulfillment = s.total_requests > 0 ? ((s.completed_requests / s.total_requests) * 100).toFixed(1) : '0';
           const verification = s.total_donors > 0 ? ((s.verified_donors / s.total_donors) * 100).toFixed(1) : '0';

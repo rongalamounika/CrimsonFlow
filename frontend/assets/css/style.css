@@ -5,17 +5,17 @@
 
 :root {
   --crimson-primary: #DC143C;
-  --crimson-secondary: #A30F2D;
-  --crimson-dark: #77091F;
+  --crimson-secondary: #A80024;
+  --crimson-dark: #A80024;
   --crimson-light: #FF4D6D;
-  --crimson-soft: #FFF0F3;
-  --crimson-gradient: linear-gradient(135deg, #FF3366 0%, #DC143C 50%, #A30F2D 100%);
-  --crimson-gradient-subtle: linear-gradient(135deg, #FFF5F7 0%, #FFE3E8 100%);
+  --crimson-soft: #FFF0F2;
+  --crimson-gradient: linear-gradient(135deg, #DC143C 0%, #A80024 100%);
+  --crimson-gradient-subtle: linear-gradient(135deg, #FFF0F2 0%, #FFE3E8 100%);
   
   --bg-color: #F8F9FA;
   --card-bg: #FFFFFF;
-  --text-primary: #172033;
-  --text-muted: #6C757D;
+  --text-primary: #292929;
+  --text-muted: #777777;
   --text-light: #94A3B8;
   --border-color: #E2E8F0;
 

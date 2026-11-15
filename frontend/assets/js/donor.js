@@ -10,6 +10,12 @@ const DonorApp = {
       if (res.success && res.data) {
         const { cards, profile, recent_matching_requests } = res.data;
 
+        // Welcome Banner
+        const welcomeEl = document.getElementById('welcome-donor-name');
+        if (welcomeEl && profile && profile.full_name) {
+          welcomeEl.textContent = profile.full_name;
+        }
+
         // Cards
         const bgEl = document.getElementById('card-blood-group');
         const availEl = document.getElementById('card-availability');
@@ -197,6 +203,22 @@ const DonorApp = {
           verifBadge.textContent = d.verification_status || 'Pending';
           verifBadge.className = `badge-status ${(d.verification_status || 'pending').toLowerCase()}`;
         }
+
+        // Avatar card elements
+        const avName = document.getElementById('avatar-name');
+        const avEmail = document.getElementById('avatar-email');
+        const avBlood = document.getElementById('avatar-blood-badge');
+        const avVerify = document.getElementById('avatar-verify-badge');
+        const avSwitch = document.getElementById('profile-availability-switch');
+
+        if (avName) avName.textContent = u.full_name || 'Donor Profile';
+        if (avEmail) avEmail.textContent = u.email || '';
+        if (avBlood) avBlood.textContent = d.blood_group || '—';
+        if (avVerify) {
+          avVerify.textContent = d.verification_status || 'Pending';
+          avVerify.className = `badge-status ${(d.verification_status || 'pending').toLowerCase()}`;
+        }
+        if (avSwitch) avSwitch.checked = Boolean(d.availability_status);
       }
     } catch (err) {
       window.api.showToast(err.message || 'Failed to load profile.', 'error');

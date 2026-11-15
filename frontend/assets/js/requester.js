@@ -10,6 +10,12 @@ const RequesterApp = {
       if (res.success && res.data) {
         const { cards, recent_requests } = res.data;
 
+        const user = window.api.getCurrentUser();
+        const welcomeEl = document.getElementById('welcome-requester-name');
+        if (welcomeEl && user && user.full_name) {
+          welcomeEl.textContent = user.full_name;
+        }
+
         const totalEl = document.getElementById('card-total-requests');
         const pendingEl = document.getElementById('card-pending-requests');
         const acceptedEl = document.getElementById('card-accepted-responses');
