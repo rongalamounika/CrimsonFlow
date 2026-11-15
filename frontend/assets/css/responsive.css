@@ -1,0 +1,93 @@
+/* ========================================================
+   CRIMSONFLOW – RESPONSIVE STYLESHEET
+   Mobile, Tablet, and Desktop Breakpoint Adjustments
+   ======================================================== */
+
+@media (max-width: 991.98px) {
+  /* Mobile Sidebar */
+  .dashboard-sidebar {
+    transform: translateX(-100%);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .dashboard-sidebar.show {
+    transform: translateX(0);
+  }
+
+  .dashboard-main {
+    margin-left: 0 !important;
+  }
+
+  .sidebar-toggle-btn {
+    display: inline-flex !important;
+  }
+
+  .dashboard-topbar {
+    padding: 0 1rem;
+  }
+
+  .dashboard-content {
+    padding: 1.25rem 1rem;
+  }
+
+  /* Hero Section */
+  .cf-hero-title {
+    font-size: 2.35rem;
+  }
+
+  .cf-hero-subtitle {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .auth-card {
+    border-radius: var(--radius-lg);
+    border: none;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .auth-body {
+    padding: 0 1rem 1rem;
+    background: #FFFFFF;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+
+  .stat-card-value {
+    font-size: 1.75rem;
+  }
+
+  .cf-hero {
+    padding: 3rem 0 2.5rem;
+  }
+
+  .cf-hero-title {
+    font-size: 2rem;
+  }
+
+  .table-responsive-card {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Sidebar Backdrop on Mobile */
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 1030;
+}
+
+.sidebar-backdrop.show {
+  display: block;
+}

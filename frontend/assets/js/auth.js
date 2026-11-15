@@ -1,0 +1,110 @@
+/**
+ * CRIMSONFLOW – AUTHENTICATION & ACCESS CONTROL
+ */
+
+const Auth = {
+  // Redirect to corresponding dashboard based on user role
+  redirectByRole(role) {
+    if (role === 'admin') {
+      window.location.href = '/frontend/admin/dashboard.html';
+    } else if (role === 'donor') {
+      window.location.href = '/frontend/donor/dashboard.html';
+    } else if (role === 'requester') {
+      window.location.href = '/frontend/requester/dashboard.html';
+    } else {
+      window.location.href = '/frontend/index.html';
+    }
+  },
+
+  // Auth Guard: Enforces role permissions on protected pages
+  guard(allowedRoles = []) {
+    const user = window.api.getCurrentUser();
+    const token = window.api.getToken();
+
+    if (!token || !user) {
+      window.api.clearSession();
+      window.location.href = '/frontend/login.html';
+      return null;
+    }
+
+    if (allowedRoles.length > 0 && !allowedRoles.includes(user.role)) {
+      window.api.showToast('Access denied: Unauthorized role.', 'error');
+      setTimeout(() => {
+        Auth.redirectByRole(user.role);
+      }, 1000);
+      return null;
+    }
+
+    // Update common dashboard topbar user details if elements present
+    document.addEventListener('DOMContentLoaded', () => {
+      const nameEl = document.getElementById('topbar-user-name');
+      const roleEl = document.getElementById('topbar-user-role');
+      const bgBadge = document.getElementById('topbar-blood-badge');
+
+      if (nameEl) nameEl.textContent = user.full_name;
+      if (roleEl) roleEl.textContent = user.role.toUpperCase();
+      if (bgBadge && user.blood_group) {
+        bgBadge.textContent = user.blood_group;
+        bgBadge.classList.remove('d-none');
+      }
+    });
+
+    return user;
+  },
+
+  // Login handler
+  async login(email, password) {
+    try {
+      const response = await window.api.post('/auth/login', { email, password }, false);
+      if (response.success && response.data) {
+        window.api.setToken(response.data.access_token);
+        window.api.setCurrentUser(response.data.user);
+        window.api.showToast(response.message || 'Login successful!', 'success');
+        setTimeout(() => {
+          Auth.redirectByRole(response.data.user.role);
+        }, 800);
+        return response.data;
+      }
+      throw new Error(response.message || 'Login failed.');
+    } catch (err) {
+      window.api.showToast(err.message || 'Login failed.', 'error');
+      throw err;
+    }
+  },
+
+  // Register handler
+  async register(registrationData) {
+    try {
+      const response = await window.api.post('/auth/register', registrationData, false);
+      if (response.success && response.data) {
+        window.api.setToken(response.data.access_token);
+        window.api.setCurrentUser(response.data.user);
+        window.api.showToast('Account created successfully!', 'success');
+        setTimeout(() => {
+          Auth.redirectByRole(response.data.user.role);
+        }, 1000);
+        return response.data;
+      }
+      throw new Error(response.message || 'Registration failed.');
+    } catch (err) {
+      window.api.showToast(err.message || 'Registration failed.', 'error');
+      throw err;
+    }
+  },
+
+  // Logout handler
+  async logout() {
+    try {
+      await window.api.post('/auth/logout', {});
+    } catch (e) {
+      // Continue client cleanup even if network fails
+    }
+    window.api.clearSession();
+    window.api.showToast('Logged out successfully.', 'info');
+    setTimeout(() => {
+      window.location.href = '/frontend/login.html';
+    }, 500);
+  }
+};
+
+window.Auth = Auth;
