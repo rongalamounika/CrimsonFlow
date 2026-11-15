@@ -1,0 +1,165 @@
+/* ========================================================
+   CRIMSONFLOW – AUTHENTICATION STYLESHEET
+   Login, Registration & Account Recovery
+   ======================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 10% 20%, #FFEBF0 0%, #F8F9FA 90%);
+  padding: 2.5rem 1rem;
+}
+
+.auth-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 15px 35px rgba(23, 32, 51, 0.08);
+  width: 100%;
+  max-width: 520px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.auth-header {
+  text-align: center;
+  padding: 2.5rem 2rem 1.5rem;
+  background: #FFFFFF;
+}
+
+.auth-header img {
+  height: 48px;
+  margin-bottom: 1.25rem;
+}
+
+.auth-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+.auth-subtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.auth-body {
+  padding: 0 2.25rem 2.25rem;
+}
+
+/* Auth Role Toggle Tabs */
+.auth-role-tabs {
+  display: flex;
+  background: #F1F5F9;
+  padding: 5px;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.75rem;
+}
+
+.auth-role-tab {
+  flex: 1;
+  text-align: center;
+  padding: 0.65rem 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #64748B;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  border: none;
+  background: transparent;
+}
+
+.auth-role-tab.active {
+  background: #FFFFFF;
+  color: var(--crimson-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Form Inputs */
+.form-floating > .form-control {
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.form-floating > .form-control:focus {
+  border-color: var(--crimson-primary);
+  box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.15);
+}
+
+.form-floating > label {
+  color: #64748B;
+  font-size: 0.9rem;
+}
+
+/* Password Toggle */
+.password-field-wrapper {
+  position: relative;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  top: 50%;
+  right: 15px;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: #94A3B8;
+  cursor: pointer;
+  z-index: 10;
+  font-size: 1.15rem;
+}
+
+.password-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+/* Demo Credentials Pill Box */
+.demo-credentials-box {
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-top: 1.5rem;
+}
+
+.demo-credentials-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.demo-pills-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.demo-pill-btn {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.75rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.demo-pill-btn:hover {
+  background: var(--crimson-soft);
+  color: var(--crimson-primary);
+  border-color: var(--crimson-primary);
+}

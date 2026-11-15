@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Blood Donors – CrimsonFlow</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg cf-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="assets/images/logo.svg" alt="CrimsonFlow Logo" height="38">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link active" href="find-donors.html">Find Donors</a></li>
+          <li class="nav-item"><a class="nav-link" href="become-donor.html">Become a Donor</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <a href="login.html" class="btn btn-outline-crimson me-2">Login</a>
+            <a href="register.html" class="btn btn-crimson">Register</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Search Header -->
+  <header class="py-5 bg-white border-bottom">
+    <div class="container text-center">
+      <span class="badge-status verified mb-2"><i class="bi bi-shield-check"></i> Verified Donor Search</span>
+      <h1 class="display-6 fw-bold">Find Blood Donors</h1>
+      <p class="text-muted max-w-700 mx-auto">
+        Search for available, verified blood donors in your area. Contact details are displayed in compliance with donor consent preferences.
+      </p>
+
+      <!-- Search Filter Form -->
+      <div class="cf-card p-4 mx-auto mt-4 text-start shadow-sm" style="max-width: 900px;">
+        <form id="donor-search-form" class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label fw-semibold small text-secondary">Blood Group</label>
+            <select class="form-select" id="filter-blood-group">
+              <option value="">All Blood Groups</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-semibold small text-secondary">City</label>
+            <input type="text" class="form-control" id="filter-city" placeholder="e.g. Boston, New York">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-semibold small text-secondary">Area / Neighborhood</label>
+            <input type="text" class="form-control" id="filter-area" placeholder="e.g. Back Bay, Fenway">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-semibold small text-secondary">Availability</label>
+            <select class="form-select" id="filter-availability">
+              <option value="available" selected>Available Only</option>
+              <option value="">All Statuses</option>
+            </select>
+          </div>
+          <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+            <button type="button" class="btn btn-light" id="btn-reset-search">
+              <i class="bi bi-arrow-counterclockwise"></i> Reset
+            </button>
+            <button type="submit" class="btn btn-crimson px-4">
+              <i class="bi bi-search"></i> Search Donors
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Donors Grid -->
+  <main class="py-5" style="background-color: #F8FAFC;">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between mb-4">
+        <h4 class="fw-bold mb-0" id="search-results-heading">Verified Available Donors</h4>
+        <span class="text-muted small" id="search-count-label">Loading donors...</span>
+      </div>
+
+      <div class="row g-4" id="donors-grid">
+        <!-- Loaded via JavaScript API call -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="cf-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <img src="assets/images/logo.svg" alt="CrimsonFlow" height="40" class="mb-3 bg-white p-2 rounded">
+          <p class="text-muted small">Every Drop Counts, Every Life Matters. Real-time Blood Donor Management System.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="find-donors.html">Find Donors</a></li>
+            <li><a href="become-donor.html">Become a Donor</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Portals</h5>
+          <ul>
+            <li><a href="login.html">Sign In</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="admin/dashboard.html">Admin</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h5>Emergency Helpline</h5>
+          <div class="h5 text-white fw-bold mb-2">1-800-BLOOD-FLOW</div>
+          <span class="badge-status critical">24/7 Response</span>
+        </div>
+      </div>
+      <div class="cf-footer-bottom text-center text-muted small">
+        &copy; 2026 CrimsonFlow – Blood Donor Management System.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+
+  <script>
+    let currentPage = 1;
+
+    function handleRequestBlood(bloodGroup, city) {
+      const user = window.api ? window.api.getCurrentUser() : null;
+      const token = window.api ? window.api.getToken() : null;
+      if (!user || !token) {
+        window.api.showToast('Please log in as a requester to submit an emergency blood request.', 'info');
+        setTimeout(() => {
+          window.location.href = `login.html?redirect=requester/create-request.html`;
+        }, 1200);
+        return;
+      }
+      if (user.role === 'requester') {
+        window.location.href = `requester/create-request.html?blood_group=${encodeURIComponent(bloodGroup)}&city=${city}`;
+      } else {
+        window.api.showToast('You are signed in as a Donor. Switch or register a Requester account to submit requests.', 'warning');
+      }
+    }
+
+    async function searchDonors(page = 1) {
+      currentPage = page;
+      const bg = document.getElementById('filter-blood-group').value.trim();
+      const city = document.getElementById('filter-city').value.trim();
+      const area = document.getElementById('filter-area').value.trim();
+      const avail = document.getElementById('filter-availability')?.value || '';
+
+      const grid = document.getElementById('donors-grid');
+      const countLabel = document.getElementById('search-count-label');
+      grid.innerHTML = '<div class="col-12 text-center py-5"><div class="spinner-border text-danger"></div><div class="text-muted mt-2">Searching database for verified donors...</div></div>';
+
+      try {
+        const queryParams = new URLSearchParams({
+          page: page,
+          per_page: 9,
+          blood_group: bg,
+          city: city,
+          area: area
+        });
+        if (avail === 'available') {
+          queryParams.append('availability_status', 'true');
+        }
+          per_page: 9,
+          blood_group: bg,
+          city: city,
+          area: area
+        });
+
+        const res = await window.api.get(`/donors/search?${queryParams.toString()}`, false);
+        if (res.success && res.data) {
+          const donors = res.data.donors || [];
+          const pagination = res.data.pagination;
+
+          countLabel.textContent = `Showing ${donors.length} of ${pagination.total} verified donor(s)`;
+
+          if (donors.length === 0) {
+            grid.innerHTML = `
+              <div class="col-12">
+                <div class="empty-state py-5 bg-white rounded-4 border">
+                  <i class="bi bi-search empty-state-icon"></i>
+                  <div class="empty-state-title">No matching verified donors found</div>
+                  <div class="empty-state-text">Try broadening your search filters or submit an emergency request to notify all registered donors in neighboring areas.</div>
+                  <a href="register.html?role=requester" class="btn btn-crimson btn-sm">Create Blood Request</a>
+                </div>
+              </div>
+            `;
+            return;
+          }
+
+          grid.innerHTML = donors.map(d => {
+            const hasPhone = d.contact_consent && d.phone;
+            const hasEmail = d.contact_consent && d.email;
+
+            return `
+              <div class="col-md-6 col-lg-4">
+                <div class="cf-card h-100 p-4">
+                  <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="blood-group-badge" style="width: 48px; height: 48px; font-size: 1.15rem;">${d.blood_group}</span>
+                    <span class="badge-status verified"><i class="bi bi-shield-check"></i> Verified</span>
+                  </div>
+                  <h5 class="fw-bold mb-1">${d.full_name || 'Anonymous Donor'}</h5>
+                  <div class="text-muted small mb-3">
+                    <i class="bi bi-geo-alt-fill text-danger me-1"></i> ${d.city || ''} &bull; ${d.area || ''}
+                  </div>
+
+                  <div class="bg-light p-3 rounded-3 mb-3 small">
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="text-secondary">Age:</span>
+                      <strong>${d.age} years</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                      <span class="text-secondary">Gender:</span>
+                      <strong>${d.gender || 'Not specified'}</strong>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                      <span class="text-secondary">Availability:</span>
+                      <strong class="text-success"><i class="bi bi-check-circle-fill"></i> Available</strong>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <div class="small fw-semibold text-secondary mb-1">Contact Information:</div>
+                    ${hasPhone ? `
+                      <div class="small text-dark mb-1"><i class="bi bi-telephone-fill text-success me-2"></i><strong>${d.phone}</strong></div>
+                    ` : `
+                      <div class="small text-muted mb-1"><i class="bi bi-lock-fill text-secondary me-2"></i>Phone hidden by donor consent</div>
+                    `}
+                    ${hasEmail ? `
+                      <div class="small text-dark"><i class="bi bi-envelope-fill text-primary me-2"></i>${d.email}</div>
+                    ` : ''}
+                  </div>
+
+                  <div class="mt-auto pt-2 border-top">
+                    <button type="button" onclick="handleRequestBlood('${d.blood_group}', '${encodeURIComponent(d.city || '')}')" class="btn btn-outline-crimson btn-sm w-100">
+                      <i class="bi bi-heart-pulse me-1"></i> Request Blood
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        grid.innerHTML = `<div class="col-12"><div class="alert alert-danger">Failed to load donors: ${err.message}</div></div>`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const bgParam = urlParams.get('blood_group');
+      if (bgParam) {
+        const bgSelect = document.getElementById('filter-blood-group');
+        if (bgSelect) bgSelect.value = bgParam;
+      }
+
+      searchDonors(1);
+
+      document.getElementById('donor-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchDonors(1);
+      });
+
+      document.getElementById('btn-reset-search').addEventListener('click', () => {
+        document.getElementById('filter-blood-group').value = '';
+        document.getElementById('filter-city').value = '';
+        document.getElementById('filter-area').value = '';
+        searchDonors(1);
+      });
+    });
+  </script>
+</body>
+</html>

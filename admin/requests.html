@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Blood Requests – CrimsonFlow Admin</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <a href="../index.html"><img src="../assets/images/logo.svg" alt="CrimsonFlow Logo" height="34"></a>
+      </div>
+      <div class="sidebar-menu">
+        <div class="sidebar-section-title">Administration</div>
+        <a href="dashboard.html" class="sidebar-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="users.html" class="sidebar-link"><i class="bi bi-people-fill"></i> Registered Users</a>
+        <a href="donors.html" class="sidebar-link"><i class="bi bi-droplet-fill"></i> Donors & Verification</a>
+        <a href="requests.html" class="sidebar-link active"><i class="bi bi-file-earmark-medical-fill"></i> Blood Requests</a>
+        <a href="donations.html" class="sidebar-link"><i class="bi bi-award-fill"></i> Completed Donations</a>
+        <a href="reports.html" class="sidebar-link"><i class="bi bi-graph-up-arrow"></i> System Reports</a>
+        <a href="activity-logs.html" class="sidebar-link"><i class="bi bi-shield-shaded"></i> Activity Logs</a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-danger w-100 btn-sm rounded-pill" onclick="Auth.logout()"><i class="bi bi-box-arrow-right me-1"></i> Logout</button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="bi bi-list"></i></button>
+          <h1 class="dashboard-page-title">Blood Requests Management</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-bold">Admin Portal</span>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- Filter Controls -->
+        <div class="cf-card p-3 mb-4">
+          <form id="requests-filter-form" class="row g-2 align-items-center">
+            <div class="col-md-4">
+              <select class="form-select" id="filter-request-status">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select class="form-select" id="filter-request-bg">
+                <option value="">All Blood Groups</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select class="form-select" id="filter-request-emergency">
+                <option value="">All Emergency Levels</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button type="submit" class="btn btn-crimson w-100"><i class="bi bi-filter"></i> Apply</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Requests Table -->
+        <div class="cf-card">
+          <div class="table-responsive">
+            <table class="table table-custom mb-0">
+              <thead>
+                <tr>
+                  <th>Request ID</th>
+                  <th>Patient Details</th>
+                  <th>Hospital Location</th>
+                  <th>Blood Group</th>
+                  <th>Units</th>
+                  <th>Emergency</th>
+                  <th>Status</th>
+                  <th>Responses</th>
+                  <th class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-requests-table-body">
+                <tr><td colspan="9" class="text-center py-4"><div class="spinner-border spinner-border-sm text-danger"></div> Loading requests...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Record Completed Donation Modal -->
+  <div class="modal fade" id="recordDonationModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title fw-bold"><i class="bi bi-award-fill text-success me-2"></i>Confirm & Record Donation</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="record-donation-form">
+            <input type="hidden" id="modal-don-req-id">
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Blood Request</label>
+              <div class="p-2 bg-light rounded text-dark small" id="modal-don-req-info">—</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Selecting Donating Donor <span class="text-danger">*</span></label>
+              <select class="form-select" id="modal-don-donor-id" required>
+                <!-- Populated dynamically with donors who responded or verified donors -->
+              </select>
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Units Donated</label>
+                <input type="number" class="form-control" id="modal-don-units" min="1" max="10" value="1" required>
+              </div>
+              <div class="col-6">
+                <label class="form-label fw-semibold small">Donation Date</label>
+                <input type="date" class="form-control" id="modal-don-date" required>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold small">Hospital / Center Name</label>
+              <input type="text" class="form-control" id="modal-don-hospital" required>
+            </div>
+
+            <div class="alert alert-success small py-2 px-3 border-0">
+              <i class="bi bi-shield-check me-1"></i> Saving this record will officially mark the blood request as <strong>Completed</strong> and notify both the patient and donor.
+            </div>
+
+            <div class="text-end mt-4">
+              <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-success px-4" id="btn-save-donation">
+                <i class="bi bi-check2-circle me-1"></i> Confirm Donation
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/admin.js"></script>
+
+  <script>
+    let currentRequestsCache = [];
+
+    async function loadRequests(page = 1) {
+      const status = document.getElementById('filter-request-status').value;
+      const blood_group = document.getElementById('filter-request-bg').value;
+      const emergency = document.getElementById('filter-request-emergency').value;
+      const tbody = document.getElementById('admin-requests-table-body');
+
+      tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4"><div class="spinner-border spinner-border-sm text-danger"></div> Loading...</td></tr>';
+
+      try {
+        const queryParams = new URLSearchParams({ page, per_page: 25, status, blood_group, emergency_level: emergency });
+        const res = await window.api.get(`/admin/requests?${queryParams.toString()}`);
+        if (res.success && res.data) {
+          currentRequestsCache = res.data.requests || [];
+          if (currentRequestsCache.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" class="text-center py-4 text-muted">No blood requests matched the filter criteria.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = currentRequestsCache.map(r => {
+            const stClass = r.status.toLowerCase().replace(' ', '-');
+            const emClass = r.emergency_level.toLowerCase();
+            const respCount = (r.responses || []).length;
+            const acceptedCount = (r.responses || []).filter(x => x.response_status === 'Accepted').length;
+
+            return `
+              <tr>
+                <td><span class="fw-bold">#REQ-${r.id}</span></td>
+                <td>
+                  <div class="fw-bold">${r.patient_name}</div>
+                  <small class="text-muted"><i class="bi bi-telephone"></i> ${r.contact_number}</small>
+                </td>
+                <td>
+                  <div class="small fw-semibold">${r.hospital_name}</div>
+                  <small class="text-muted">${r.hospital_location}</small>
+                </td>
+                <td><span class="blood-group-badge" style="width: 32px; height: 32px; font-size: 0.85rem;">${r.blood_group}</span></td>
+                <td>${r.units_required} unit(s)</td>
+                <td><span class="badge-status ${emClass}">${r.emergency_level}</span></td>
+                <td><span class="badge-status ${stClass}">${r.status}</span></td>
+                <td>
+                  <span class="badge bg-light text-dark border">
+                    ${acceptedCount} Accepted / ${respCount} Total
+                  </span>
+                </td>
+                <td class="text-end">
+                  ${r.status !== 'Completed' && r.status !== 'Cancelled' ? `
+                    <button class="btn btn-sm btn-success rounded-pill px-3" onclick="openRecordDonationModal(${r.id})">
+                      <i class="bi bi-award"></i> Record Donation
+                    </button>
+                  ` : `
+                    <span class="text-muted small">No action needed</span>
+                  `}
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="9" class="alert alert-danger">${err.message}</td></tr>`;
+      }
+    }
+
+    async function openRecordDonationModal(requestId) {
+      const req = currentRequestsCache.find(r => r.id === requestId);
+      if (!req) return;
+
+      document.getElementById('modal-don-req-id').value = req.id;
+      document.getElementById('modal-don-req-info').innerHTML = `
+        <strong>#REQ-${req.id}</strong>: Patient <strong>${req.patient_name}</strong> &bull; Group <strong>${req.blood_group}</strong> &bull; ${req.units_required} Unit(s)
+      `;
+      document.getElementById('modal-don-units').value = req.units_required;
+      document.getElementById('modal-don-hospital').value = req.hospital_name;
+      document.getElementById('modal-don-date').value = new Date().toISOString().split('T')[0];
+
+      // Populate donor select
+      const donorSelect = document.getElementById('modal-don-donor-id');
+      donorSelect.innerHTML = '<option value="">Loading eligible donors...</option>';
+
+      try {
+        // Fetch donors responding or matching
+        const res = await window.api.get('/admin/donors?verification_status=Verified');
+        if (res.success && res.data) {
+          const donors = res.data.donors || [];
+          // Prioritize donors who accepted this request
+          const acceptedDonorIds = (req.responses || []).filter(x => x.response_status === 'Accepted').map(x => x.donor_id);
+
+          donorSelect.innerHTML = donors.map(d => {
+            const isAccepted = acceptedDonorIds.includes(d.id);
+            const prefix = isAccepted ? '★ ACCEPTED RESPONDER: ' : '';
+            return `<option value="${d.id}" ${isAccepted ? 'selected' : ''}>${prefix}${d.full_name} (${d.blood_group}) - ${d.city}</option>`;
+          }).join('');
+        }
+      } catch (e) {
+        donorSelect.innerHTML = '<option value="">Failed to load donors</option>';
+      }
+
+      const modal = new bootstrap.Modal(document.getElementById('recordDonationModal'));
+      modal.show();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.guard(['admin']);
+      loadRequests(1);
+
+      document.getElementById('requests-filter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        loadRequests(1);
+      });
+
+      document.getElementById('record-donation-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          request_id: parseInt(document.getElementById('modal-don-req-id').value, 10),
+          donor_id: parseInt(document.getElementById('modal-don-donor-id').value, 10),
+          units_donated: parseInt(document.getElementById('modal-don-units').value, 10),
+          donation_date: document.getElementById('modal-don-date').value,
+          hospital_name: document.getElementById('modal-don-hospital').value.trim()
+        };
+
+        const btn = document.getElementById('btn-save-donation');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Recording...';
+
+        await AdminApp.recordDonation(payload);
+      });
+
+      const toggle = document.getElementById('sidebarToggle');
+      const sidebar = document.getElementById('dashboardSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (toggle && sidebar && backdrop) {
+        toggle.addEventListener('click', () => { sidebar.classList.toggle('show'); backdrop.classList.toggle('show'); });
+        backdrop.addEventListener('click', () => { sidebar.classList.remove('show'); backdrop.classList.remove('show'); });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – CrimsonFlow</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel=stylesheet href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="dashboard-wrapper">
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <div class="sidebar-header">
+        <a href="../index.html"><img src="../assets/images/logo.svg" alt="CrimsonFlow Logo" height="34"></a>
+      </div>
+      <div class="sidebar-menu">
+        <div class="sidebar-section-title">Administration</div>
+        <a href="dashboard.html" class="sidebar-link active">
+          <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a href="users.html" class="sidebar-link">
+          <i class="bi bi-people-fill"></i> Registered Users
+        </a>
+        <a href="donors.html" class="sidebar-link">
+          <i class="bi bi-droplet-fill"></i> Donors & Verification
+        </a>
+        <a href="requests.html" class="sidebar-link">
+          <i class="bi bi-file-earmark-medical-fill"></i> Blood Requests
+        </a>
+        <a href="donations.html" class="sidebar-link">
+          <i class="bi bi-award-fill"></i> Completed Donations
+        </a>
+        <a href="reports.html" class="sidebar-link">
+          <i class="bi bi-graph-up-arrow"></i> System Reports
+        </a>
+        <a href="activity-logs.html" class="sidebar-link">
+          <i class="bi bi-shield-shaded"></i> Activity Logs
+        </a>
+      </div>
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-danger w-100 btn-sm rounded-pill" onclick="Auth.logout()">
+          <i class="bi bi-box-arrow-right me-1"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-topbar">
+        <div class="topbar-left">
+          <button class="sidebar-toggle-btn" id="sidebarToggle"><i class="bi bi-list"></i></button>
+          <h1 class="dashboard-page-title">Admin Management Portal</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="badge bg-danger-subtle text-danger border border-danger px-3 py-2 rounded-pill fw-bold">
+            <i class="bi bi-shield-lock-fill me-1"></i> Super Admin
+          </span>
+          <div class="d-none d-sm-block text-start">
+            <div class="fw-bold small" id="topbar-user-name">Administrator</div>
+            <div class="text-muted" style="font-size: 0.75rem;">ADMIN</div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <!-- 7 Core Metrics Statistics Grid -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-card-icon blue"><i class="bi bi-people"></i></div>
+              <div class="stat-card-value" id="admin-total-users">0</div>
+              <div class="stat-card-label">Total Registered Users</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-card-icon crimson"><i class="bi bi-droplet-half"></i></div>
+              <div class="stat-card-value text-crimson" id="admin-total-donors">0</div>
+              <div class="stat-card-label">Total Donors</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-card-icon green"><i class="bi bi-patch-check"></i></div>
+              <div class="stat-card-value text-success" id="admin-verified-donors">0</div>
+              <div class="stat-card-label">Verified Donors</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-card-icon amber"><i class="bi bi-clock"></i></div>
+              <div class="stat-card-value text-warning" id="admin-pending-verifications">0</div>
+              <div class="stat-card-label">Pending Verifications</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-card-icon crimson"><i class="bi bi-file-medical"></i></div>
+              <div class="stat-card-value" id="admin-total-requests">0</div>
+              <div class="stat-card-label">Total Blood Requests</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-card-icon amber"><i class="bi bi-hourglass-top"></i></div>
+              <div class="stat-card-value text-warning" id="admin-pending-requests">0</div>
+              <div class="stat-card-label">Pending Requests</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-card-icon green"><i class="bi bi-check-circle"></i></div>
+              <div class="stat-card-value text-success" id="admin-completed-requests">0</div>
+              <div class="stat-card-label">Completed Requests</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-card-icon blue"><i class="bi bi-box2-heart"></i></div>
+              <div class="stat-card-value text-primary" id="admin-units-donated">0</div>
+              <div class="stat-card-label">Total Blood Units Donated</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Chart.js Visualizations Grid -->
+        <div class="row g-4 mb-4">
+          <!-- Chart 1: Blood Group Distribution -->
+          <div class="col-lg-6 col-xl-3">
+            <div class="cf-card p-4 h-100">
+              <h6 class="fw-bold mb-3"><i class="bi bi-pie-chart-fill text-crimson me-2"></i>Blood Group Distribution</h6>
+              <div style="height: 240px; position: relative;">
+                <canvas id="bloodGroupChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 2: Request Status Distribution -->
+          <div class="col-lg-6 col-xl-3">
+            <div class="cf-card p-4 h-100">
+              <h6 class="fw-bold mb-3"><i class="bi bi-diagram-3-fill text-warning me-2"></i>Request Status Breakdown</h6>
+              <div style="height: 240px; position: relative;">
+                <canvas id="statusChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 3: Monthly Blood Requests -->
+          <div class="col-lg-6 col-xl-3">
+            <div class="cf-card p-4 h-100">
+              <h6 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill text-danger me-2"></i>Monthly Blood Requests</h6>
+              <div style="height: 240px; position: relative;">
+                <canvas id="requestsChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chart 4: Donor Registrations Trend -->
+          <div class="col-lg-6 col-xl-3">
+            <div class="cf-card p-4 h-100">
+              <h6 class="fw-bold mb-3"><i class="bi bi-graph-up text-primary me-2"></i>Donor Registrations Trend</h6>
+              <div style="height: 240px; position: relative;">
+                <canvas id="donorsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Grid: Pending Verifications & Activity Logs -->
+        <div class="row g-4">
+          <!-- Pending Donor Verifications -->
+          <div class="col-lg-7">
+            <div class="cf-card h-100">
+              <div class="cf-card-header">
+                <h6 class="fw-bold mb-0 text-warning"><i class="bi bi-person-exclamation me-2"></i>Pending Donor Verifications</h6>
+                <a href="donors.html" class="btn btn-sm btn-outline-warning">View All Donors</a>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-custom mb-0">
+                  <thead>
+                    <tr>
+                      <th>Donor Name</th>
+                      <th>Blood Group</th>
+                      <th>Age/Gender</th>
+                      <th>City & Area</th>
+                      <th>Status</th>
+                      <th class="text-end">Verification</th>
+                    </tr>
+                  </thead>
+                  <tbody id="pending-donors-table-body">
+                    <tr><td colspan="6" class="text-center py-4"><div class="spinner-border spinner-border-sm text-danger"></div> Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Logs Preview -->
+          <div class="col-lg-5">
+            <div class="cf-card p-4 h-100">
+              <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-2">
+                <h6 class="fw-bold mb-0"><i class="bi bi-shield-check text-crimson me-2"></i>Recent System Activity</h6>
+                <a href="activity-logs.html" class="small text-crimson fw-semibold">Audit Trail &rarr;</a>
+              </div>
+              <div id="admin-recent-logs">
+                <div class="text-center py-4"><div class="spinner-border spinner-border-sm text-danger"></div> Loading activity...</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/auth.js"></script>
+  <script src="../assets/js/charts.js"></script>
+  <script src="../assets/js/admin.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Auth.guard(['admin']);
+      AdminApp.loadDashboard();
+
+      const toggle = document.getElementById('sidebarToggle');
+      const sidebar = document.getElementById('dashboardSidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (toggle && sidebar && backdrop) {
+        toggle.addEventListener('click', () => { sidebar.classList.toggle('show'); backdrop.classList.toggle('show'); });
+        backdrop.addEventListener('click', () => { sidebar.classList.remove('show'); backdrop.classList.remove('show'); });
+      }
+    });
+  </script>
+</body>
+</html>

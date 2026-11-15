@@ -1,0 +1,410 @@
+/* ========================================================
+   CRIMSONFLOW – GLOBAL STYLESHEET
+   Tagline: Every Drop Counts, Every Life Matters.
+   ======================================================== */
+
+:root {
+  --crimson-primary: #DC143C;
+  --crimson-secondary: #A80024;
+  --crimson-dark: #A80024;
+  --crimson-light: #FF4D6D;
+  --crimson-soft: #FFF0F2;
+  --crimson-gradient: linear-gradient(135deg, #DC143C 0%, #A80024 100%);
+  --crimson-gradient-subtle: linear-gradient(135deg, #FFF0F2 0%, #FFE3E8 100%);
+  
+  --bg-color: #F8F9FA;
+  --card-bg: #FFFFFF;
+  --text-primary: #292929;
+  --text-muted: #777777;
+  --text-light: #94A3B8;
+  --border-color: #E2E8F0;
+
+  --success: #198754;
+  --warning: #FFC107;
+  --danger: #DC3545;
+  --info: #0D6EFD;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --shadow-sm: 0 2px 4px rgba(23, 32, 51, 0.04);
+  --shadow-md: 0 4px 12px rgba(23, 32, 51, 0.08);
+  --shadow-lg: 0 10px 25px rgba(220, 20, 60, 0.12);
+  --shadow-hover: 0 12px 28px rgba(220, 20, 60, 0.18);
+  
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--crimson-primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--crimson-secondary);
+}
+
+/* Header & Navbar */
+.cf-navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-color);
+  padding: 0.8rem 0;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.cf-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+}
+
+.cf-navbar .nav-link {
+  font-weight: 500;
+  color: #475569;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.cf-navbar .nav-link:hover,
+.cf-navbar .nav-link.active {
+  color: var(--crimson-primary);
+  background: var(--crimson-soft);
+}
+
+/* Buttons */
+.btn-crimson {
+  background: var(--crimson-gradient);
+  color: #FFFFFF !important;
+  border: none;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1.4rem;
+  box-shadow: 0 4px 14px rgba(220, 20, 60, 0.28);
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-crimson:hover {
+  background: linear-gradient(135deg, #FF1A4B 0%, #C70F35 50%, #8A0B25 100%);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-crimson:active {
+  transform: translateY(0);
+}
+
+.btn-outline-crimson {
+  background: transparent;
+  color: var(--crimson-primary) !important;
+  border: 2px solid var(--crimson-primary);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  padding: 0.6rem 1.35rem;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-outline-crimson:hover {
+  background: var(--crimson-primary);
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(220, 20, 60, 0.2);
+}
+
+/* Cards */
+.cf-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.cf-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.cf-card-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cf-card-body {
+  padding: 1.5rem;
+}
+
+/* Hero Section */
+.cf-hero {
+  position: relative;
+  background: radial-gradient(circle at top right, #FFEBF0 0%, #FFFFFF 60%);
+  padding: 5rem 0 4rem;
+  overflow: hidden;
+}
+
+.cf-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--crimson-soft);
+  color: var(--crimson-primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  border: 1px solid rgba(220, 20, 60, 0.2);
+  margin-bottom: 1.5rem;
+}
+
+.cf-hero-title {
+  font-size: 3.25rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 1.25rem;
+}
+
+.cf-hero-title span {
+  color: var(--crimson-primary);
+}
+
+.cf-hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 580px;
+  margin-bottom: 2rem;
+}
+
+/* Blood Group Cards */
+.blood-group-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  background: var(--crimson-gradient);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 1.05rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 10px rgba(220, 20, 60, 0.25);
+}
+
+.blood-group-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  text-align: center;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.blood-group-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--crimson-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.blood-group-card .bg-symbol {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--crimson-primary);
+  margin-bottom: 0.25rem;
+}
+
+/* Status Badges */
+.badge-status {
+  padding: 0.4rem 0.8rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.badge-status.verified,
+.badge-status.completed,
+.badge-status.available,
+.badge-status.accepted {
+  background: #E8F5E9;
+  color: #2E7D32;
+  border: 1px solid #C8E6C9;
+}
+
+.badge-status.pending,
+.badge-status.in-progress,
+.badge-status.medium {
+  background: #FFF8E1;
+  color: #F57F17;
+  border: 1px solid #FFE082;
+}
+
+.badge-status.rejected,
+.badge-status.cancelled,
+.badge-status.unavailable,
+.badge-status.critical,
+.badge-status.high {
+  background: #FFEBEE;
+  color: #C62828;
+  border: 1px solid #FFCDD2;
+}
+
+.badge-status.low {
+  background: #E3F2FD;
+  color: #1565C0;
+  border: 1px solid #BBDEFB;
+}
+
+/* Empty States */
+.empty-state {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+}
+
+.empty-state-icon {
+  font-size: 3.5rem;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+.empty-state-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state-text {
+  color: var(--text-muted);
+  max-width: 400px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Toast Container */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cf-toast {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 320px;
+  max-width: 420px;
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-left: 5px solid var(--crimson-primary);
+}
+
+.cf-toast.success { border-left-color: var(--success); }
+.cf-toast.warning { border-left-color: var(--warning); }
+.cf-toast.error   { border-left-color: var(--danger); }
+.cf-toast.info    { border-left-color: var(--info); }
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Footer */
+.cf-footer {
+  background: #111827;
+  color: #9CA3AF;
+  padding: 4rem 0 2rem;
+  margin-top: auto;
+}
+
+.cf-footer h5 {
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  margin-bottom: 1.25rem;
+}
+
+.cf-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cf-footer ul li {
+  margin-bottom: 0.65rem;
+}
+
+.cf-footer ul li a {
+  color: #9CA3AF;
+  transition: var(--transition);
+}
+
+.cf-footer ul li a:hover {
+  color: #FFFFFF;
+  padding-left: 4px;
+}
+
+.cf-footer-bottom {
+  border-top: 1px solid #1F2937;
+  padding-top: 2rem;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+}
