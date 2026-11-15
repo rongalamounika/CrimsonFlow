@@ -78,6 +78,7 @@ class Config:
         if origin.strip()
     ]
     FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://127.0.0.1:5500')
+    BACKEND_URL  = os.getenv('BACKEND_URL', 'http://127.0.0.1:5000')
 
     # Admin seed defaults
     ADMIN_NAME     = os.getenv('ADMIN_NAME',     'CrimsonFlow Admin')
