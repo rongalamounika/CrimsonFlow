@@ -8,12 +8,7 @@
 //   2. Vercel / Production deployment → /api (same-origin, routed to Vercel serverless function)
 //   3. VS Code Live Server            → http://127.0.0.1:5000/api
 function getApiBaseUrl() {
-  const { hostname, port, origin, protocol } = window.location;
-
-  // file:// protocol (opened directly from disk)
-  if (protocol === 'file:') {
-    return 'http://127.0.0.1:5000/api';
-  }
+  const { hostname, port, origin } = window.location;
 
   // Local Live Server (port 5500, 3000, etc.) connecting to Flask on port 5000
   if ((hostname === 'localhost' || hostname === '127.0.0.1') && port && port !== '5000') {
