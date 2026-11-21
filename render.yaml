@@ -4,9 +4,8 @@ services:
     env: python
     region: singapore
     plan: free
-    rootDir: backend
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --timeout 120 run:app
+    startCommand: gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
     envVars:
       - key: USE_SQLITE
         value: "true"

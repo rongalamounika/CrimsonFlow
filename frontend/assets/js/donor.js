@@ -45,6 +45,10 @@ const DonorApp = {
         this.renderMatchingRequestsTable(recent_matching_requests, 'recent-matching-table-body');
       }
     } catch (err) {
+      const tbody = document.getElementById('recent-matching-table-body');
+      if (tbody) {
+        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted"><i class="bi bi-inbox fs-2 d-block mb-2"></i>${err.message || 'Unable to load requests.'}</td></tr>`;
+      }
       window.api.showToast(err.message || 'Failed to load donor dashboard.', 'error');
     }
   },

@@ -79,13 +79,17 @@ class ApiClient {
       const response = await fetch(url, fetchConfig);
       const data = await response.json().catch(() => ({}));
 
-      // Handle session expiry or unauthenticated
-      if (response.status === 401 && requiresAuth) {
+      // Handle session expiry, unauthenticated, or missing account
+      const isAuthError = response.status === 401 ||
+        (response.status === 404 && requiresAuth && (data.message || '').toLowerCase().includes('account not found')) ||
+        (response.status === 403 && requiresAuth && (data.message || '').toLowerCase().includes('deactivated'));
+
+      if (isAuthError) {
         this.clearSession();
         // Redirect to login if on protected dashboard page
         const path = window.location.pathname;
         if (path.includes('/donor/') || path.includes('/requester/') || path.includes('/admin/')) {
-          this.showToast('Your session has expired. Redirecting to login...', 'warning');
+          this.showToast('Session invalid. Please log in again.', 'warning');
           setTimeout(() => {
             const base = window.Auth ? window.Auth.getBasePath() : '../';
             const cleanBase = base.endsWith('/') ? base : base + '/';

@@ -135,10 +135,19 @@
         if (res.success && res.data) {
           allMatchingRequests = res.data.matching_requests || [];
           renderFiltered(allMatchingRequests);
+        } else {
+          showEmptyState('No matching requests found.');
         }
       } catch (err) {
+        showEmptyState(err.message || 'Failed to load requests.');
         window.api.showToast(err.message || 'Failed to load requests.', 'error');
       }
+    }
+
+    function showEmptyState(msg) {
+      document.getElementById('matching-results-count').textContent = '0 request(s)';
+      document.getElementById('matching-requests-tbody').innerHTML =
+        `<tr><td colspan="7" class="text-center py-5 text-muted"><i class="bi bi-inbox fs-1 d-block mb-2"></i>${msg}</td></tr>`;
     }
 
     function renderFiltered(list) {
