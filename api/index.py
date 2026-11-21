@@ -1,14 +1,17 @@
 """
 CrimsonFlow – Vercel Serverless Entry Point
-All /api/* requests are routed here by vercel.json.
-Flask also serves the frontend at all other paths.
+All requests are routed here by vercel.json routes config.
+Flask serves API endpoints AND frontend static files.
 """
 
 import sys
 import os
 
-# ── Step 1: Force SQLite (Vercel file system is read-only except /tmp) ─────────
-os.environ['USE_SQLITE'] = 'true'
+# ── Step 1: Database selection ─────────────────────────────────────────────────
+# If DATABASE_URL is set (Neon / PlanetScale / Railway / any external DB),
+# use it. Otherwise fall back to ephemeral /tmp SQLite (local dev only).
+if not os.environ.get('DATABASE_URL'):
+    os.environ['USE_SQLITE'] = 'true'
 
 # ── Step 2: Resolve paths ──────────────────────────────────────────────────────
 root_dir    = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
