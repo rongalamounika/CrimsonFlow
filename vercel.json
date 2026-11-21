@@ -1,47 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
   "cleanUrls": true,
   "trailingSlash": false,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
   "rewrites": [
     {
       "source": "/api/(.*)",
       "destination": "/api/index.py"
-    },
-    {
-      "source": "/assets/(.*)",
-      "destination": "/assets/$1"
-    },
-    {
-      "source": "/frontend/assets/(.*)",
-      "destination": "/assets/$1"
-    },
-    {
-      "source": "/donor/(.*)",
-      "destination": "/donor/$1"
-    },
-    {
-      "source": "/requester/(.*)",
-      "destination": "/requester/$1"
-    },
-    {
-      "source": "/admin/(.*)",
-      "destination": "/admin/$1"
-    },
-    {
-      "source": "/frontend/donor/(.*)",
-      "destination": "/donor/$1"
-    },
-    {
-      "source": "/frontend/requester/(.*)",
-      "destination": "/requester/$1"
-    },
-    {
-      "source": "/frontend/admin/(.*)",
-      "destination": "/admin/$1"
-    },
-    {
-      "source": "/frontend/(.*)",
-      "destination": "/$1"
     }
   ]
 }
