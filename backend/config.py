@@ -45,7 +45,8 @@ def _build_db_uri():
     sqlite_uri     = f"sqlite:///{os.path.join(sqlite_base, 'blood_donor.sqlite3')}"
 
     if use_sqlite:
-        return sqlite_uri, 'SQLite (/tmp – ephemeral)'
+        desc = 'SQLite (/tmp – ephemeral)' if is_serverless else 'SQLite (persistent disk)'
+        return sqlite_uri, desc
 
     # ── 3. Local MySQL if reachable ────────────────────────────────────────────
     db_host     = os.getenv('DB_HOST', 'localhost')
