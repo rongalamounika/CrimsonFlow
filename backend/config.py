@@ -38,13 +38,11 @@ def _build_db_uri():
 
     # ── 2. Force SQLite (set by api/index.py on Vercel without DATABASE_URL) ──
     use_sqlite = os.getenv('USE_SQLITE', 'false').lower() in ('1', 'true', 'yes')
-    is_serverless = bool(
-        os.getenv('VERCEL') or
-        os.getenv('AWS_LAMBDA_FUNCTION_NAME') or
-        not os.access(basedir, os.W_OK)
-    )
-    sqlite_base = '/tmp' if is_serverless else basedir
-    sqlite_uri  = f"sqlite:///{os.path.join(sqlite_base, 'blood_donor.sqlite3')}"
+    # Vercel: only /tmp is writable. Render/local: use basedir (persistent disk)
+    is_vercel      = bool(os.getenv('VERCEL') or os.getenv('AWS_LAMBDA_FUNCTION_NAME'))
+    is_serverless  = is_vercel and not os.access(basedir, os.W_OK)
+    sqlite_base    = '/tmp' if is_serverless else basedir
+    sqlite_uri     = f"sqlite:///{os.path.join(sqlite_base, 'blood_donor.sqlite3')}"
 
     if use_sqlite:
         return sqlite_uri, 'SQLite (/tmp – ephemeral)'
