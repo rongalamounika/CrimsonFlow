@@ -31,9 +31,21 @@
           <li class="nav-item"><a class="nav-link" href="find-donors.html">Find Donors</a></li>
           <li class="nav-item"><a class="nav-link" href="become-donor.html">Become a Donor</a></li>
           <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
-          <li class="nav-item ms-lg-3">
+          <li class="nav-item ms-lg-3" id="nav-auth-buttons">
             <a href="login.html" class="btn btn-outline-crimson me-2">Login</a>
             <a href="register.html" class="btn btn-crimson">Register</a>
+          </li>
+          <!-- User Profile Dropdown when authenticated -->
+          <li class="nav-item dropdown ms-lg-3 d-none" id="nav-user-menu">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown">
+              <span class="blood-group-badge" id="nav-user-badge" style="width: 28px; height: 28px; font-size: 0.75rem;">—</span>
+              <span id="nav-user-name" class="fw-bold">User</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+              <li><a class="dropdown-item" id="nav-dashboard-link" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="javascript:void(0)" onclick="Auth.logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+            </ul>
           </li>
         </ul>
       </div>
@@ -148,8 +160,30 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
 
   <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = window.api ? window.api.getCurrentUser() : null;
+      if (user) {
+        document.getElementById('nav-auth-buttons')?.classList.add('d-none');
+        const userMenu = document.getElementById('nav-user-menu');
+        if (userMenu) {
+          userMenu.classList.remove('d-none');
+          document.getElementById('nav-user-name').textContent = user.full_name;
+          const badge = document.getElementById('nav-user-badge');
+          if (badge && user.blood_group) badge.textContent = user.blood_group;
+
+          const dashLink = document.getElementById('nav-dashboard-link');
+          if (dashLink) {
+            if (user.role === 'admin') dashLink.href = 'admin/dashboard.html';
+            else if (user.role === 'donor') dashLink.href = 'donor/dashboard.html';
+            else if (user.role === 'requester') dashLink.href = 'requester/dashboard.html';
+          }
+        }
+      }
+    });
+
     document.getElementById('contact-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const submitBtn = document.getElementById('btn-contact-submit');

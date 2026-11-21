@@ -1,35 +1,47 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "app": {
-      "root": ".",
-      "framework": "flask",
-      "bindings": [
-        {
-          "type": "service",
-          "service": "backend",
-          "format": "url",
-          "env": "BACKEND_URL"
-        }
-      ]
-    },
-    "backend": {
-      "root": "backend",
-      "framework": "flask"
-    }
-  },
+  "version": 2,
+  "cleanUrls": true,
+  "trailingSlash": false,
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": {
-        "service": "backend"
-      }
+      "destination": "/api/index.py"
     },
     {
-      "source": "/(.*)",
-      "destination": {
-        "service": "app"
-      }
+      "source": "/assets/(.*)",
+      "destination": "/assets/$1"
+    },
+    {
+      "source": "/frontend/assets/(.*)",
+      "destination": "/assets/$1"
+    },
+    {
+      "source": "/donor/(.*)",
+      "destination": "/donor/$1"
+    },
+    {
+      "source": "/requester/(.*)",
+      "destination": "/requester/$1"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/admin/$1"
+    },
+    {
+      "source": "/frontend/donor/(.*)",
+      "destination": "/donor/$1"
+    },
+    {
+      "source": "/frontend/requester/(.*)",
+      "destination": "/requester/$1"
+    },
+    {
+      "source": "/frontend/admin/(.*)",
+      "destination": "/admin/$1"
+    },
+    {
+      "source": "/frontend/(.*)",
+      "destination": "/$1"
     }
   ]
 }
