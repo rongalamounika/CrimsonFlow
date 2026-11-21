@@ -98,6 +98,10 @@ def create_app(config_class=Config):
         if os.path.isfile(file_path):
             return send_from_directory(frontend_dir, clean_path)
 
+        # Support clean URLs without .html (e.g., /about -> about.html)
+        if os.path.isfile(file_path + '.html'):
+            return send_from_directory(frontend_dir, clean_path + '.html')
+
         if os.path.isdir(file_path):
             index_file = os.path.join(file_path, 'index.html')
             if os.path.isfile(index_file):
