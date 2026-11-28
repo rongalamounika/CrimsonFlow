@@ -75,8 +75,17 @@ class ApiClient {
       fetchConfig.body = JSON.stringify(body);
     }
 
+    // Show cold-start hint if server takes > 5 s (Render free tier)
+    let coldStartTimer = null;
+    if (requiresAuth) {
+      coldStartTimer = setTimeout(() => {
+        this.showToast('Server is waking up… please wait a moment.', 'info', 10000);
+      }, 5000);
+    }
+
     try {
       const response = await fetch(url, fetchConfig);
+      clearTimeout(coldStartTimer);
       const data = await response.json().catch(() => ({}));
 
       // Handle session expiry, unauthenticated, or missing account
@@ -89,7 +98,7 @@ class ApiClient {
         // Redirect to login if on protected dashboard page
         const path = window.location.pathname;
         if (path.includes('/donor/') || path.includes('/requester/') || path.includes('/admin/')) {
-          this.showToast('Session invalid. Please log in again.', 'warning');
+          this.showToast('Session expired. Please log in again.', 'warning');
           setTimeout(() => {
             const base = window.Auth ? window.Auth.getBasePath() : '../';
             const cleanBase = base.endsWith('/') ? base : base + '/';
@@ -106,6 +115,7 @@ class ApiClient {
 
       return data;
     } catch (error) {
+      clearTimeout(coldStartTimer);
       console.error(`[API Error] ${method} ${endpoint}:`, error);
       throw error;
     }

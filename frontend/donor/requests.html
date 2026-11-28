@@ -128,10 +128,25 @@
 
   <script>
     let allMatchingRequests = [];
+    let _retryCount = 0;
+    const MAX_RETRIES = 2;
 
     async function loadRequestsPage() {
+      // Show "waking up" message if Render free tier is cold-starting
+      document.getElementById('matching-requests-tbody').innerHTML =
+        `<tr><td colspan="7" class="text-center py-4"><div class="spinner-border spinner-border-sm text-danger me-2"></div>
+         <span class="text-muted" id="load-status-msg">Loading matching requests…</span></td></tr>`;
+      document.getElementById('matching-results-count').textContent = 'Loading…';
+
+      // After 4 s show a friendly cold-start hint
+      const hintTimer = setTimeout(() => {
+        const el = document.getElementById('load-status-msg');
+        if (el) el.textContent = 'Server is waking up — this can take up to 30 s on the free plan…';
+      }, 4000);
+
       try {
         const res = await window.api.get('/donors/my-requests');
+        clearTimeout(hintTimer);
         if (res.success && res.data) {
           allMatchingRequests = res.data.matching_requests || [];
           renderFiltered(allMatchingRequests);
@@ -139,7 +154,22 @@
           showEmptyState('No matching requests found.');
         }
       } catch (err) {
-        showEmptyState(err.message || 'Failed to load requests.');
+        clearTimeout(hintTimer);
+        // If "User account not found" → session stale (Render restarted + wiped SQLite DB)
+        if ((err.message || '').toLowerCase().includes('account not found') ||
+            (err.message || '').toLowerCase().includes('unauthorized') ||
+            (err.message || '').toLowerCase().includes('session invalid')) {
+          showEmptyState('Session expired. Redirecting to login…');
+          return; // api.js already handles redirect
+        }
+        // Retry once on network/timeout error (cold-start)
+        if (_retryCount < MAX_RETRIES) {
+          _retryCount++;
+          document.getElementById('matching-results-count').textContent = `Retrying… (attempt ${_retryCount})`;
+          setTimeout(loadRequestsPage, 5000);
+          return;
+        }
+        showEmptyState(err.message || 'Failed to load requests. Please refresh the page.');
         window.api.showToast(err.message || 'Failed to load requests.', 'error');
       }
     }
