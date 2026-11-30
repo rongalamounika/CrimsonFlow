@@ -15,11 +15,14 @@ def create_app(config_class=Config):
     jwt.init_app(app)
     limiter.init_app(app)
 
-    # Initialize CORS: Allow all local development origins (Live Server on any port, localhost, 127.0.0.1)
+    # Initialize CORS:
+    # NOTE: supports_credentials=True is incompatible with origins="*" (browser blocks it).
+    # We use JWT Bearer tokens (Authorization header) — cookies not needed — so
+    # supports_credentials can be False, allowing wildcard origin to work correctly.
     cors.init_app(
         app,
         resources={r"/api/*": {"origins": "*"}},
-        supports_credentials=True,
+        supports_credentials=False,
         methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
         allow_headers=["Content-Type", "Authorization", "X-Requested-With"]
     )
